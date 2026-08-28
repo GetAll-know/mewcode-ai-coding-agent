@@ -12,8 +12,8 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"mewcode/internal/config"
-	"mewcode/internal/conversation"
+	"codepilot/internal/config"
+	"codepilot/internal/conversation"
 )
 
 // TestAnthropicUsageCacheParse verifies the Anthropic stream parser lifts

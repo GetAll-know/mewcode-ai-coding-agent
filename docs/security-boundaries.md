@@ -2,7 +2,7 @@
 
 ## Plugins
 
-MewCode only discovers built-in plugins and Java `ServiceLoader` providers already present on the trusted application classpath. It does not download or execute remote plugins. Adding a JAR to the process classpath is an administrator-level trust decision.
+CodePilot only discovers built-in plugins and Java `ServiceLoader` providers already present on the trusted application classpath. It does not download or execute remote plugins. Adding a JAR to the process classpath is an administrator-level trust decision.
 
 运行时动态管理只接受宿主显式传入的受信插件实例；不接受网络地址、任意 JAR 路径或未知类名。
 动态能力必须使用宿主类加载器可见的稳定接口，权限、会话事实源和数据治理能力默认不可由普通插件替换。

@@ -60,7 +60,7 @@
 - `eval/long-task-runs/pilot-3tasks-r1/summary.json`
 - `eval/long-task-runs/pilot-3tasks-r1/summary.md`
 - 每题目录中的 `agent.json`、`trace.jsonl`、`compile.log`、`hidden-test.log`
-- 代码修复：`src/main/java/com/mewcode/subagent/AgentTool.java`
+- 代码修复：`src/main/java/com/codepilot/subagent/AgentTool.java`
 
 ## 下一步
 

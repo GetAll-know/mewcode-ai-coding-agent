@@ -56,7 +56,7 @@ $env:API_ENV_PATH='C:\path\outside-repo\api.env'
   -InstanceIds @('mockito__mockito-3133') `
   -Lane team `
   -ApiEnvPath 'C:\path\outside-repo\api.env' `
-  -OutputRoot 'C:\mewcode-runs\mockito-3133-team' `
+  -OutputRoot 'C:\codepilot-runs\mockito-3133-team' `
   -TimeoutSeconds 1200 `
   -MaxIterations 32 `
   -ChildMaxIterations 8

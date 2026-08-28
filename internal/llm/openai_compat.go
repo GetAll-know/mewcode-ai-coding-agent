@@ -11,8 +11,8 @@ import (
 	"fmt"
 	"time"
 
-	"mewcode/internal/config"
-	"mewcode/internal/conversation"
+	"codepilot/internal/config"
+	"codepilot/internal/conversation"
 
 	"github.com/openai/openai-go"
 	"github.com/openai/openai-go/option"
@@ -32,7 +32,7 @@ func newOpenAICompatClient(cfg *config.ProviderConfig, systemPrompt string) (*op
 	apiKey := cfg.ResolveAPIKey()
 	if apiKey == "" {
 		return nil, &AuthenticationError{
-			Message: "OpenAI-compatible API key not found. Set it in .mewcode/config.yaml or via OPENAI_API_KEY env var.",
+			Message: "OpenAI-compatible API key not found. Set it in .codepilot/config.yaml or via OPENAI_API_KEY env var.",
 		}
 	}
 

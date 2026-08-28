@@ -1,4 +1,4 @@
-# MewCode 当前运行时基线
+# CodePilot 当前运行时基线
 
 状态：M0 基线  
 记录日期：2026-08-15  
@@ -15,7 +15,7 @@
 | Gradle Toolchain | Eclipse Temurin 21.0.11 |
 | 系统默认 `JAVA_HOME` | Microsoft JDK 11.0.31 |
 | 构建入口 | `gradlew.bat` / Gradle 8.13 |
-| Java 主程序 | `com.mewcode.MewCode` |
+| Java 主程序 | `com.codepilot.CodePilot` |
 | Git 元数据 | 当前副本的 `.git` 为空目录，不能执行 status/diff |
 
 Gradle 的 Java 21 Toolchain 可以完成构建，但直接运行 Gradle Wrapper 时会先由系统 JDK 11 启动。为了避免本机 Toolchain 探测偶发停滞，后续验证命令显式将 `JAVA_HOME` 指向 Temurin 21。
@@ -25,13 +25,13 @@ Gradle 的 Java 21 Toolchain 可以完成构建，但直接运行 Gradle Wrapper
 当前调用链：
 
 ```text
-MewCode.main(args)
-  -> 配置路径：args[0] > MEWCODE_CONFIG > 分层默认路径
+CodePilot.main(args)
+  -> 配置路径：args[0] > CODEPILOT_CONFIG > 分层默认路径
   -> ConfigLoader.load
-  -> new MewCodeModel(providers, mcpServers, hooks)
+  -> new CodePilotModel(providers, mcpServers, hooks)
   -> Program.run
   -> 用户选择 Provider
-  -> MewCodeModel.initializeProvider
+  -> CodePilotModel.initializeProvider
        -> MemoryManager / PromptBuilder
        -> LlmClient.create(protocol)
        -> ToolRegistry.createDefault + 手工注册扩展工具
@@ -50,7 +50,7 @@ MewCode.main(args)
 
 已知缺口：
 
-- 初始化工作集中在 `MewCodeModel.initializeProvider()`，组件生命周期、失败回滚和关闭顺序不统一。
+- 初始化工作集中在 `CodePilotModel.initializeProvider()`，组件生命周期、失败回滚和关闭顺序不统一。
 - 工具和能力通过构造器/setter 手工拼装，没有统一 Service/Plugin 容器。
 - 配置中的 `permissionMode` 没有在该初始化路径中使用，`PermissionChecker` 固定从 `DEFAULT` 启动。
 
@@ -121,7 +121,7 @@ cancel check
 
 ## 5. Session 与 Compaction
 
-当前 Session 是 `.mewcode/sessions/<sessionId>.jsonl`：
+当前 Session 是 `.codepilot/sessions/<sessionId>.jsonl`：
 
 - 普通记录只保存 `role/content/ts`。
 - `compact_boundary` 的 content 内嵌 summary 和近期保留消息。
@@ -142,7 +142,7 @@ Compaction 是两层机制：
 - 首轮对话可把已有 memory 注入 Conversation。
 - 发送用户消息时，`MemoryRecall` 在虚拟线程预取，主链最多等待 3 秒；预取线程自身上限 8 秒。
 - 会话结束后由 TUI 触发异步提取，属于 best-effort 行为。
-- `MEWCODE.md`/`CLAUDE.md` 类项目指令由 `MemoryManager.loadInstructions()` 加载后交给 Agent 注入。
+- `CODEPILOT.md`/`CLAUDE.md` 类项目指令由 `MemoryManager.loadInstructions()` 加载后交给 Agent 注入。
 
 已知缺口：Memory 的加载、召回和提取不是统一 Capability，失败没有规范 Durable Event。
 
@@ -152,7 +152,7 @@ Compaction 是两层机制：
 
 - `SkillCatalog` 能解析 `skill.yaml + prompt.md` 或带 YAML frontmatter 的 `SKILL.md`。
 - `loadCatalog()` 设计了 builtin、user、project 三层覆盖和 body hot reload。
-- TUI 实际初始化只创建空 Catalog，再加载项目 `.mewcode/skills`；未调用三层 `loadCatalog()`。
+- TUI 实际初始化只创建空 Catalog，再加载项目 `.codepilot/skills`；未调用三层 `loadCatalog()`。
 - 每个项目 Skill 被注册成 Slash Command，调用时把 prompt body 和 args 作为用户消息交给 Agent。
 
 设计存在但未接入主链：
@@ -193,7 +193,7 @@ Worktree：
 | 命令 | 结果 | 证据 |
 | --- | --- | --- |
 | `gradlew.bat test --no-daemon --console=plain` | BUILD SUCCESSFUL，17s；当时任务均 up-to-date | Gradle 控制台基线记录 |
-| `gradlew.bat shadowJar --no-daemon --console=plain` | BUILD SUCCESSFUL，36s | `build/libs/mewcode.jar` |
+| `gradlew.bat shadowJar --no-daemon --console=plain` | BUILD SUCCESSFUL，36s | `build/libs/codepilot.jar` |
 | `gradlew.bat javaPerformanceBenchmark --no-daemon --console=plain` | BUILD SUCCESSFUL，45s | `docs/benchmarks/java-performance-report.md` 和 JSON |
 | `gradlew.bat teamCoordinationBenchmark --no-daemon --console=plain` | BUILD SUCCESSFUL，38s | `docs/benchmarks/team-coordination-report.md` 和 JSON |
 

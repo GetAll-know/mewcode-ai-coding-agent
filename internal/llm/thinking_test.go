@@ -14,8 +14,8 @@ import (
 	"strings"
 	"testing"
 
-	"mewcode/internal/config"
-	"mewcode/internal/conversation"
+	"codepilot/internal/config"
+	"codepilot/internal/conversation"
 )
 
 func fakeAnthropicSSE(w http.ResponseWriter, r *http.Request) []byte {

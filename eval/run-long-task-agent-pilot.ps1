@@ -17,7 +17,7 @@ if ([string]::IsNullOrWhiteSpace($ApiEnvPath)) {
     $ApiEnvPath = Join-Path (Split-Path -Parent (Split-Path -Parent $repoRoot)) 'api.env'
 }
 $ApiEnvPath = (Get-Item -LiteralPath $ApiEnvPath).FullName
-$jarPath = (Get-Item -LiteralPath (Join-Path $repoRoot 'build\libs\mewcode.jar')).FullName
+$jarPath = (Get-Item -LiteralPath (Join-Path $repoRoot 'build\libs\codepilot.jar')).FullName
 $java = (Get-Item -LiteralPath $JavaExe).FullName
 $gitBash = (Get-Item -LiteralPath $GitBashExe).FullName
 $git = (Get-Command git).Source
@@ -68,7 +68,7 @@ function Copy-Task([string]$TaskId, [string]$CaseRoot) {
     Copy-Item -LiteralPath (Join-Path $taskRoot 'seed') -Destination $work -Recurse
     Invoke-Git $work @('init')
     Invoke-Git $work @('config', 'user.email', 'benchmark@example.com')
-    Invoke-Git $work @('config', 'user.name', 'MewCode Long Task Pilot')
+    Invoke-Git $work @('config', 'user.name', 'CodePilot Long Task Pilot')
     Invoke-Git $work @('add', '.')
     Invoke-Git $work @('commit', '-m', 'pilot base snapshot')
     return @{ Root = $taskRoot; Work = $work }
@@ -101,7 +101,7 @@ function Invoke-Case([string]$TaskId, [string]$CaseRoot, [string]$LaneName, [str
     $started = [Diagnostics.Stopwatch]::StartNew()
     Push-Location $task.Work
     try {
-        & $java "-Dmewcode.bash=$gitBash" '-Dmewcode.team.maxMembers=2' '-cp' $jarPath 'com.mewcode.eval.HeadlessAgentRunner' `
+        & $java "-Dcodepilot.bash=$gitBash" '-Dcodepilot.team.maxMembers=2' '-cp' $jarPath 'com.codepilot.eval.HeadlessAgentRunner' `
             '--config' $ConfigPath '--prompt-file' $promptPath '--result-file' $agentResultPath `
             '--trace-file' $tracePath '--timeout-seconds' $Timeout '--max-iterations' $Iterations `
             '--lane' 'no-skill' '--architecture-lane' $LaneName 2>&1 |

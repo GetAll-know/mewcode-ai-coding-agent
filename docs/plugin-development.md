@@ -1,13 +1,13 @@
 # Plugin development guide
 
-插件实现 `MewCodePlugin`，声明稳定 ID、版本、依赖、支持 Scope 和配置类型。`mount` 只能通过 `PluginContext` 注册服务、命名 Provider 或事件订阅，并返回可幂等关闭的 `Registration`。
+插件实现 `CodePilotPlugin`，声明稳定 ID、版本、依赖、支持 Scope 和配置类型。`mount` 只能通过 `PluginContext` 注册服务、命名 Provider 或事件订阅，并返回可幂等关闭的 `Registration`。
 
 可替换能力应通过 `capabilities()` 声明提供和需求的稳定接口、限定名、版本及选择策略；不要把具体提供插件编号写进新插件的业务依赖。能力随配置变化时覆盖 `capabilities(Object config)`，并保证清单与 `mount` 实际注册完全一致。动态消费者通过 `CapabilityRef<T>` 获取短期 `CapabilityLease<T>`，不要跨代次长期保存服务实例。
 
 运行时生命周期统一使用可幂等关闭的 `Registration`；不要另建一套与插件挂载、逆序卸载冲突的启动/停止状态机。需要暴露健康状态的能力实现 `HealthCheck`，返回不可变 `HealthSnapshot`。健康快照只允许稳定组件 ID、离散状态、异常类型和有界数值指标，禁止写入异常消息、配置值、路径、Prompt 或用户内容。`ApplicationRuntime.health()` 提供聚合后的低敏只读视图。
 
 ```java
-public final class DemoPlugin implements MewCodePlugin {
+public final class DemoPlugin implements CodePilotPlugin {
     public PluginDescriptor descriptor() {
         return new PluginDescriptor("demo", "1.0.0", Set.of("telemetry"),
                 Set.of(), Set.of(ScopeType.GLOBAL), DemoConfig.class);
@@ -20,7 +20,7 @@ public final class DemoPlugin implements MewCodePlugin {
 }
 ```
 
-发现方式只有两种：主程序显式传入的 builtin，或受信任 classpath 上 `META-INF/services/com.mewcode.runtime.plugin.MewCodePlugin` 声明的 ServiceLoader Provider。运行时不下载插件。
+发现方式只有两种：主程序显式传入的 builtin，或受信任 classpath 上 `META-INF/services/com.codepilot.runtime.plugin.CodePilotPlugin` 声明的 ServiceLoader Provider。运行时不下载插件。
 
 受信任实例可以在 Profile 运行期间通过动态管理接口挂载、替换和摘除。这里的热挂载只替换插件实例及其服务注册，不会卸载 Java 虚拟机已经加载的类，也不支持远程 JAR 或任意类名加载。动态摘除进入静默期后拒绝新租约并等待在途租约；如果能力可能长时间运行，插件可按能力键覆盖 `cancellationStrategy`，在静默超时后接收取消通知。持有租约的线程不能同步等待自身提供者摘除，必须先释放租约。
 

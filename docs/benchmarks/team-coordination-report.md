@@ -1,4 +1,4 @@
-# MewCode Team Coordination Benchmark
+# CodePilot Team Coordination Benchmark
 
 | Area | Scenario | Result |
 | --- | --- | --- |

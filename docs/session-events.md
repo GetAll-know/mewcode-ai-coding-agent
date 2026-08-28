@@ -1,6 +1,6 @@
 # SessionEvent format and migration
 
-新会话写入 `.mewcode/sessions/<sessionId>.events.jsonl`。每行是不可变 JSON：
+新会话写入 `.codepilot/sessions/<sessionId>.events.jsonl`。每行是不可变 JSON：
 
 ```json
 {"format_version":1,"session_id":"demo","seq":0,"time":0,"type":"user/message","ignorable":false,"data":{"content":"hello"}}

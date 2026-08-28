@@ -10,13 +10,13 @@ param(
 $ErrorActionPreference = "Stop"
 $repoRoot = Split-Path -Parent $PSScriptRoot
 if ([string]::IsNullOrWhiteSpace($ConfigPath)) {
-    $ConfigPath = Join-Path $repoRoot ".mewcode\config.yaml"
+    $ConfigPath = Join-Path $repoRoot ".codepilot\config.yaml"
 }
 $ConfigPath = (Get-Item -LiteralPath $ConfigPath).FullName
 $JavaExe = (Get-Item -LiteralPath $JavaExe).FullName
 $GitBashExe = (Get-Item -LiteralPath $GitBashExe).FullName
 $env:PATH = (Split-Path -Parent $JavaExe) + ";" + (Split-Path -Parent $GitBashExe) + ";" + $env:PATH
-$jarPath = Join-Path $repoRoot "build\libs\mewcode.jar"
+$jarPath = Join-Path $repoRoot "build\libs\codepilot.jar"
 if (-not (Test-Path -LiteralPath $jarPath)) {
     throw "Missing $jarPath. Build the shadow JAR before running the evaluation."
 }
@@ -42,7 +42,7 @@ foreach ($taskDir in $taskDirs) {
 
     & git -C $workDir init | Out-Null
     & git -C $workDir config user.email "benchmark@example.com"
-    & git -C $workDir config user.name "MewCode Evaluation"
+    & git -C $workDir config user.name "CodePilot Evaluation"
     & git -C $workDir add .
     & git -C $workDir commit -m "evaluation seed" | Out-Null
 
@@ -52,7 +52,7 @@ foreach ($taskDir in $taskDirs) {
     $started = Get-Date
     Push-Location $workDir
     try {
-        & $JavaExe "-Dmewcode.bash=$GitBashExe" -cp $jarPath com.mewcode.eval.HeadlessAgentRunner `
+        & $JavaExe "-Dcodepilot.bash=$GitBashExe" -cp $jarPath com.codepilot.eval.HeadlessAgentRunner `
             --config $ConfigPath `
             --prompt-file $promptPath `
             --result-file $agentResultPath `
@@ -130,7 +130,7 @@ $rows = $results | ForEach-Object {
     "| $($_.id) | $($_.title) | $(if ($_.passed) { 'PASS' } else { 'FAIL' }) | $($_.agent_elapsed_ms) | $($_.turns) | $($_.tool_calls) | $($_.input_tokens) | $($_.output_tokens) |"
 }
 $markdown = @"
-# MewCode Java Real-Task Evaluation
+# CodePilot Java Real-Task Evaluation
 
 - Run: $runId
 - Model: $($summary.model)

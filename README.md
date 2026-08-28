@@ -1,6 +1,6 @@
-# MewCode
+# CodePilot
 
-MewCode 是一个 Java 21 AI Coding Agent。当前运行时采用“能力接口 + 一切皆插件”的 Harness 架构，并实现了可审核、默认关闭的 Skill Evolution 闭环。
+CodePilot 是一个 Java 21 AI Coding Agent。当前运行时采用“能力接口 + 一切皆插件”的 Harness 架构，并实现了可审核、默认关闭的 Skill Evolution 闭环。
 
 ## 已实现架构
 
@@ -22,7 +22,7 @@ Evolution、自动生成和自动灰度默认均关闭；生成脚本不会自�
 
 ### 1. 配置
 
-编辑 `.mewcode/config.yaml`，填入你的 LLM 提供商信息：
+编辑 `.codepilot/config.yaml`，填入你的 LLM 提供商信息：
 
 ```yaml
 providers:
@@ -51,7 +51,7 @@ mcp_servers:
 
 ```bash
 ./gradlew shadowJar
-java -jar build/libs/mewcode.jar
+java -jar build/libs/codepilot.jar
 ```
 
 ### 3. 运行测试
@@ -70,10 +70,10 @@ Windows PowerShell 使用 `gradlew.bat`。完整验证还包括：
 
 ### Windows 终端说明
 
-正式入口会在 TUI 初始化前将控制台切换为 UTF-8、关闭终端背景探测，并把运行时日志写入 `.mewcode/logs/`，避免中文、边框字符和日志破坏界面。建议使用 Windows Terminal 直接运行：
+正式入口会在 TUI 初始化前将控制台切换为 UTF-8、关闭终端背景探测，并把运行时日志写入 `.codepilot/logs/`，避免中文、边框字符和日志破坏界面。建议使用 Windows Terminal 直接运行：
 
 ```powershell
-java -jar build/libs/mewcode.jar
+java -jar build/libs/codepilot.jar
 ```
 
 界面使用独立全屏缓冲区；退出后会恢复原终端内容。长中文回复、代码块和连续无空格文本会按终端显示宽度换行，`PgUp`/`PgDn` 可查看历史内容。若请求结束但模型没有返回文本，界面会明确提示检查模型名称、接口地址和网络连接。

@@ -9,7 +9,7 @@ package agents
 import (
 	"strings"
 
-	"mewcode/internal/tools"
+	"codepilot/internal/tools"
 )
 
 // AllAgentDisallowedTools Every sub-agent (built-in or custom) is blocked from using these tools,
@@ -91,7 +91,7 @@ func FilterToolsForAgent(reg *tools.Registry, allowedTools, disallowedTools []st
 // disallowedTools — definition-level blacklist 6. Agent definition tools — definition-level
 // whitelist intersection ("*" disables this).
 //
-// isCustom: agent loaded from .mewcode/agents/, not a built-in. isInProcessTeammate: spawned via
+// isCustom: agent loaded from .codepilot/agents/, not a built-in. isInProcessTeammate: spawned via
 // TeamCreate / SpawnTeammate in ch15.
 func FilterToolsForAgentEx(reg *tools.Registry, allowedTools, disallowedTools []string, isAsync, isCustom, isInProcessTeammate bool) *tools.Registry {
 	disallowed := make(map[string]bool, len(disallowedTools))

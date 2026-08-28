@@ -14,10 +14,10 @@ import (
 	"testing"
 	"time"
 
-	"mewcode/internal/conversation"
-	"mewcode/internal/llm"
-	"mewcode/internal/memory"
-	"mewcode/internal/tools"
+	"codepilot/internal/conversation"
+	"codepilot/internal/llm"
+	"codepilot/internal/memory"
+	"codepilot/internal/tools"
 )
 
 // --- Mock infrastructure ---
@@ -144,7 +144,7 @@ func TestCountModelVisibleMessagesSince(t *testing.T) {
 
 func TestHasMemoryWritesSince(t *testing.T) {
 	tmp := t.TempDir()
-	memDir := memory.GetAutoMemPath(tmp) // <tmp>/.mewcode/memory/
+	memDir := memory.GetAutoMemPath(tmp) // <tmp>/.codepilot/memory/
 	memFile := memDir + "user_role.md"
 	outsideFile := filepath.Join(tmp, "other.md")
 

@@ -137,7 +137,7 @@
 | --- | --- | --- |
 | 任务污染审计 | `SkillAbEvaluation.validate`；真实清单仍待冻结 | Fixture 通过，正式数据待审计 |
 | Skill 冻结清单 | `eval/skill-ab/fixture-manifest.json` 展示契约；真实 Skill 待审核 | Fixture 通过，正式冻结待完成 |
-| Harness 单元与集成测试 | `./gradlew.bat test --tests com.mewcode.eval.ab.SkillAbEvaluationTest --no-daemon` | 通过 |
+| Harness 单元与集成测试 | `./gradlew.bat test --tests com.codepilot.eval.ab.SkillAbEvaluationTest --no-daemon` | 通过 |
 | 无模型预演 | `./gradlew.bat skillAbEvaluation -PskillAbDryRun=true -PskillAbOutput=build/reports/skill-ab-smoke --no-daemon` | 通过，不调用模型 |
 | Fixture A/B/C | `./gradlew.bat skillAbEvaluation -PskillAbDryRun=false -PskillAbOutput=build/reports/skill-ab-fixture --no-daemon` | 通过，仅证明链路 |
 | Pilot 报告 | 需先冻结真实任务与 Skill，并获得费用批准 | 待评测 |

@@ -18,7 +18,7 @@ type Store struct {
 
 func NewStore(dir, listID string) *Store {
 	return &Store{
-		path: filepath.Join(dir, ".mewcode", "tasks", listID+".json"),
+		path: filepath.Join(dir, ".codepilot", "tasks", listID+".json"),
 	}
 }
 

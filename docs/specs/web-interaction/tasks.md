@@ -1,4 +1,4 @@
-# MewCode Web Interaction 开发任务
+# CodePilot Web Interaction 开发任务
 
 > 本文件是实施顺序，不代表当前已完成。所有任务默认未开始；必须先完成 P0 评审，再进入编码。
 

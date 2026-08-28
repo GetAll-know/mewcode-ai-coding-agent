@@ -11,7 +11,7 @@ import (
 	"os"
 	"strings"
 
-	"mewcode/internal/filehistory"
+	"codepilot/internal/filehistory"
 )
 
 type EditFileTool struct {

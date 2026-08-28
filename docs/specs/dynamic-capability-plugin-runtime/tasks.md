@@ -1,4 +1,4 @@
-# MewCode 能力驱动插件运行时任务拆解
+# CodePilot 能力驱动插件运行时任务拆解
 
 状态：Draft 0.1  
 关联规格：[`spec.md`](./spec.md)  
@@ -63,7 +63,7 @@
 
 ### M1.2 插件接口兼容
 
-- [x] 在 `MewCodePlugin` 增加有默认实现的能力清单方法。
+- [x] 在 `CodePilotPlugin` 增加有默认实现的能力清单方法。
 - [x] 保留现有 `PluginDescriptor` 构造方式和字段语义。
 - [x] 将旧插件编号提供关系映射为内部 `LegacyPluginPresence` 合成能力和插件编号限定名。
 - [x] 将旧 `requires/optional` 转换为合成能力需求。

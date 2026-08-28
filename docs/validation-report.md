@@ -18,7 +18,7 @@
 
 | 命令 | 退出码 | 结果/报告 |
 | --- | ---: | --- |
-| `gradlew.bat test shadowJar --offline --no-daemon` | 0 | BUILD SUCCESSFUL in 1m 16s；98 个测试类、285 个测试，0 failure/error/skipped；从原始中文项目路径执行；`build/reports/tests/test/index.html`；`build/libs/mewcode.jar` |
+| `gradlew.bat test shadowJar --offline --no-daemon` | 0 | BUILD SUCCESSFUL in 1m 16s；98 个测试类、285 个测试，0 failure/error/skipped；从原始中文项目路径执行；`build/reports/tests/test/index.html`；`build/libs/codepilot.jar` |
 | 插件/Session/Tool/Evolution `--tests` 专项组合 | 0 | BUILD SUCCESSFUL |
 | 健康 SPI、Agent 工具隔离、配置摘要、MCP 必需/可选专项 | 0 | 定向测试通过，并已纳入上述完整全量构建 |
 | Windows 中文空格路径、文件占用回滚、Agent/Tool/SubAgent 取消专项 | 0 | BUILD SUCCESSFUL |
@@ -30,7 +30,7 @@
 
 该完整构建包含结果保留期、插件权限交集与规则顺序、`SkillExecutionPlugin`、替换 Provider 契约、AgentFactory Hook 显式依赖和失败资源回收、TUI 启动门面注入、附理由的审核重新生成、TUI 包依赖/生产组合根唯一入口架构测试，以及 Windows UTF-8 自举、终端探测抑制、宽字符换行和 OpenAI-compatible 内容片段解析。此前旧产物和哈希不再作为当前源码证据。
 
-本轮界面动态验证：预览运行在 Windows 伪终端中未再出现 `^[[1;1R`，中文、边框、状态栏和错误消息均可读；使用当前 `.mewcode/config.yaml` 的固定无工具请求成功收到 `界面流式输出验证成功`，证明模型正文已进入流式客户端。
+本轮界面动态验证：预览运行在 Windows 伪终端中未再出现 `^[[1;1R`，中文、边框、状态栏和错误消息均可读；使用当前 `.codepilot/config.yaml` 的固定无工具请求成功收到 `界面流式输出验证成功`，证明模型正文已进入流式客户端。
 
 ## 性能对比
 
@@ -68,6 +68,6 @@
 - 自动灰度采用固定规则与可配置最小样本，不代表已经在生产流量上完成统计显著性调优。
 - 磁盘满和操作系统级无权限故障仍需在目标部署环境演练；自动测试覆盖原子移动失败、文件占用恢复、损坏记录隔离和租约过期恢复。
 - 本轮新增真实 Global -> Profile -> Agent 作用域集成测试、SessionFactory/ConfigurationPlugin 契约测试、候选保存后崩溃恢复测试、后台线程有界关闭测试和强类型蒸馏遥测关联字段测试。
-- `MewCodeModel` 已不再直接调用 `RuntimeBootstrap` 或加载运行时配置，生产入口通过 `ProfileRuntimeLauncher` 注入唯一组合根；但模型仍持有交互所需的部分 Agent/工具对象，尚未完全收敛为只依赖 `ApplicationRuntime` 与展示 DTO，该阻断项保持未勾选。
+- `CodePilotModel` 已不再直接调用 `RuntimeBootstrap` 或加载运行时配置，生产入口通过 `ProfileRuntimeLauncher` 注入唯一组合根；但模型仍持有交互所需的部分 Agent/工具对象，尚未完全收敛为只依赖 `ApplicationRuntime` 与展示 DTO，该阻断项保持未勾选。
 - `EvolutionCrashRecoveryE2ETest` 在同一持久化任务上依次模拟入队后进程丢失、脱敏后崩溃、合成器崩溃、版本保存后崩溃和安装移动失败；每次重新打开存储继续，最终只有一个不可变版本、main 指针正确且安装完整。该测试是可重复的进程丢失模拟，不替代目标机器真实断电演练。
 - Agent 工具集合现在按 Agent Scope 创建；共享 MCP 连接只通过每 Agent 独立代理暴露。配置启动摘要与 MCP 失败仅输出低敏字段，相关契约已进入完整构建。

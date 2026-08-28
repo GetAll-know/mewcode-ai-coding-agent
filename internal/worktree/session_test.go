@@ -65,7 +65,7 @@ func TestSaveLoadWorktreeSession(t *testing.T) {
 	}
 
 	// Verify file exists
-	path := filepath.Join(dir, ".mewcode", "worktree_session.json")
+	path := filepath.Join(dir, ".codepilot", "worktree_session.json")
 	if _, err := os.Stat(path); err != nil {
 		t.Fatalf("session file not created: %v", err)
 	}

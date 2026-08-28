@@ -1,4 +1,4 @@
-# MewCode Java Performance Benchmark
+# CodePilot Java Performance Benchmark
 
 ## Environment
 

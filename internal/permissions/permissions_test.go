@@ -11,7 +11,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"mewcode/internal/tools"
+	"codepilot/internal/tools"
 )
 
 type fakeTool struct {

@@ -1,4 +1,4 @@
-# MewCode 多 Agent 协作专项评测
+# CodePilot 多 Agent 协作专项评测
 
 ## 本次仅升级第 3 条
 

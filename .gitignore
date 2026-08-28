@@ -13,7 +13,7 @@ credentials.json
 application-local.properties
 application-local.yml
 application-local.yaml
-.mewcode/
+.codepilot/
 
 # Gradle / Java build output
 .gradle/

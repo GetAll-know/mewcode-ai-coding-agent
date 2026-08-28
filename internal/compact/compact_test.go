@@ -10,9 +10,9 @@ import (
 	"strings"
 	"testing"
 
-	"mewcode/internal/conversation"
-	"mewcode/internal/llm"
-	"mewcode/internal/session"
+	"codepilot/internal/conversation"
+	"codepilot/internal/llm"
+	"codepilot/internal/session"
 )
 
 // stubSummaryClient implements llm.Client and streams a fixed <summary> block,

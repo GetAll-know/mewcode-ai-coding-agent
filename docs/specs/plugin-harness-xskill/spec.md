@@ -1,12 +1,12 @@
-# MewCode 插件化 Harness 与自演进 Skill 系统规格
+# CodePilot 插件化 Harness 与自演进 Skill 系统规格
 
 状态：Draft 0.1  
 日期：2026-08-15  
-适用仓库：当前 MewCode Java 仓库
+适用仓库：当前 CodePilot Java 仓库
 
 ## 1. 文档目的
 
-本文档是本次架构重构的北极星，定义 MewCode 接下来要做什么、为什么做、关键设计决策、范围边界和完成标准。
+本文档是本次架构重构的北极星，定义 CodePilot 接下来要做什么、为什么做、关键设计决策、范围边界和完成标准。
 
 实现过程中遵循以下变更规则：
 
@@ -17,7 +17,7 @@
 
 ## 2. 背景与问题
 
-MewCode 已经实现了 Java Coding Agent 的主要能力，包括 ReAct Agent Loop、Plan Mode、MCP、工具调用、权限检查、Hook、上下文压缩、长期记忆、Skill、SubAgent、Team Agent 和 Git Worktree 隔离。
+CodePilot 已经实现了 Java Coding Agent 的主要能力，包括 ReAct Agent Loop、Plan Mode、MCP、工具调用、权限检查、Hook、上下文压缩、长期记忆、Skill、SubAgent、Team Agent 和 Git Worktree 隔离。
 
 当前架构的主要问题不是功能不足，而是运行时能力逐渐集中到少数主链路中：
 
@@ -56,7 +56,7 @@ SessionEvent 轨迹
 
 ### 3.1 架构目标
 
-1. 将 MewCode 重构为轻量、Java 原生、面向能力接口的 Agent Harness。
+1. 将 CodePilot 重构为轻量、Java 原生、面向能力接口的 Agent Harness。
 2. 让 Agent Loop 只负责编排 Turn/Step 状态，不直接依赖具体模型、存储、压缩、Skill 或 SubAgent 实现。
 3. 建立可挂载、可注销、依赖明确的插件运行时。
 4. 建立追加式、类型化、可恢复的 SessionEvent 日志，并从日志投影模型历史和 TUI 展示。
@@ -66,7 +66,7 @@ SessionEvent 轨迹
 
 ### 3.2 Skill 演进目标
 
-1. 直接消费 MewCode 的规范 SessionEvent，不再为自身格式编写旁路猜测逻辑。
+1. 直接消费 CodePilot 的规范 SessionEvent，不再为自身格式编写旁路猜测逻辑。
 2. 将一次会话按用户意图拆成可独立评价的 TrajectoryAtom。
 3. 把相似 Atom 聚合到已有 Skill，或创建受控的 baby Skill。
 4. 达到候选贡献阈值后生成候选 Skill 版本，并保存完整来源信息。
@@ -88,7 +88,7 @@ SessionEvent 轨迹
 以下内容不在本轮范围内：
 
 1. 不在 Java 中复刻完整 Cordis，包括 TypeScript declaration merging、Cordis 配置表达式和 Host/Client 构建体系。
-2. 不直接依赖 deepseek-harness 的 npm 包，也不要求 Node.js 才能运行 MewCode。
+2. 不直接依赖 deepseek-harness 的 npm 包，也不要求 Node.js 才能运行 CodePilot。
 3. 不直接嵌入或常驻运行 Python xskill；本轮实现 Java 原生的等价能力链路。
 4. 不实现远程插件市场、自动下载并执行第三方 JAR、在线代码热替换或任意脚本插件。
 5. 不允许生成的 Skill 自动获得新的工具、文件、网络或 Shell 权限。
@@ -179,7 +179,7 @@ AgentRuntime ------------------------------------------------------+
 计划提供下列最小接口：
 
 ```java
-public interface MewCodePlugin {
+public interface CodePilotPlugin {
     PluginDescriptor descriptor();
     Registration mount(PluginContext context) throws Exception;
 }
@@ -351,13 +351,13 @@ Projection 必须是纯读取或增量折叠，不反向修改历史事件。
 新格式路径：
 
 ```text
-.mewcode/sessions/<session-id>.events.jsonl
+.codepilot/sessions/<session-id>.events.jsonl
 ```
 
 旧格式：
 
 ```text
-.mewcode/sessions/<session-id>.jsonl
+.codepilot/sessions/<session-id>.jsonl
 ```
 
 迁移策略：
@@ -526,7 +526,7 @@ SkillProvider.resolve(name)
 - 直接复用规范 SessionEvent，避免重复解析和信息丢失。
 - Skill 版本选择、作用域和权限可以使用同一套 Runtime。
 - 减少 Java/Python 双进程部署和状态一致性问题。
-- 能把实现作为 MewCode 自身架构能力，而不是第三方服务包装。
+- 能把实现作为 CodePilot 自身架构能力，而不是第三方服务包装。
 
 保留未来 `ExternalSkillEvolutionProvider` 对接外部 xskill server 的可能，但不在本轮实现。
 
@@ -606,7 +606,7 @@ SkillSynthesizer 读取候选 Atom、相关 SessionEvent 和当前 Skill 版本�
 不为每个 Skill 创建嵌套 Git 仓库。采用内容寻址的不可变版本目录：
 
 ```text
-.mewcode/skill-evolution/
+.codepilot/skill-evolution/
   atoms/
   candidates/
   skills/<skill-name>/
@@ -624,7 +624,7 @@ SkillSynthesizer 读取候选 Atom、相关 SessionEvent 和当前 Skill 版本�
 激活后的版本通过 `SkillInstallationPlugin` 物化到：
 
 ```text
-.mewcode/skills/<skill-name>/
+.codepilot/skills/<skill-name>/
 ```
 
 物化写入采用临时目录加原子替换；Windows 无法原子替换时必须保留旧版本并明确失败。
@@ -860,4 +860,4 @@ gradlew.bat teamCoordinationBenchmark
 
 - DeepSeek Harness：Everything is a Plugin、可逆注册、Scope、Capability Seam、SessionEvent 事实源和统一 Tool Pipeline。
 - xskill：Trajectory -> Atom -> Candidate -> Skill -> Canary -> Evaluation 的经验蒸馏链路。
-- MewCode 当前实现：优先复用已有 Agent、StreamingExecutor、ContextCompactor、MemoryManager、SkillCatalog、SkillExecutor、AgentTool、WorktreeManager 和评测基础，不平行重造已有能力。
+- CodePilot 当前实现：优先复用已有 Agent、StreamingExecutor、ContextCompactor、MemoryManager、SkillCatalog、SkillExecutor、AgentTool、WorktreeManager 和评测基础，不平行重造已有能力。

@@ -32,7 +32,7 @@ func TestCreateAgentWorktree(t *testing.T) {
 		t.Fatalf("CreateAgentWorktree failed: %v", err)
 	}
 
-	expectedPath := filepath.Join(repo, ".mewcode", "worktrees", "agent-a1234567")
+	expectedPath := filepath.Join(repo, ".codepilot", "worktrees", "agent-a1234567")
 	if result.WorktreePath != expectedPath {
 		t.Fatalf("expected path %q, got %q", expectedPath, result.WorktreePath)
 	}

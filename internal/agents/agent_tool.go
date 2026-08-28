@@ -15,14 +15,14 @@ import (
 	"strings"
 	"time"
 
-	"mewcode/internal/agent"
-	"mewcode/internal/conversation"
-	"mewcode/internal/llm"
-	"mewcode/internal/permissions"
-	"mewcode/internal/teams"
-	"mewcode/internal/toolresult"
-	"mewcode/internal/tools"
-	"mewcode/internal/worktree"
+	"codepilot/internal/agent"
+	"codepilot/internal/conversation"
+	"codepilot/internal/llm"
+	"codepilot/internal/permissions"
+	"codepilot/internal/teams"
+	"codepilot/internal/toolresult"
+	"codepilot/internal/tools"
+	"codepilot/internal/worktree"
 )
 
 // sanitizeSlugSegment replaces any character outside [a-zA-Z0-9._-] with '-' and trims redundant

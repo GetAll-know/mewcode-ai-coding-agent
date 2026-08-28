@@ -94,8 +94,8 @@ func (c *Catalog) Reload(workDir string) {
 // sources overriding earlier ones by name (project wins over user wins over
 // builtin):
 //  1. internal/skills/builtins/* (embedded via go:embed, lowest priority)
-//  2. ~/.mewcode/skills/         (user global)
-//  3. $workDir/.mewcode/skills/  (project, highest priority)
+//  2. ~/.codepilot/skills/         (user global)
+//  3. $workDir/.codepilot/skills/  (project, highest priority)
 //
 // Only frontmatter is read at this stage; PromptBody stays empty until
 // GetFull is called. Parse failures on individual skills are silently
@@ -111,11 +111,11 @@ func LoadCatalog(workDir string) *Catalog {
 
 	// Tier 2: user global
 	if home, err := os.UserHomeDir(); err == nil {
-		loadTierInto(c, filepath.Join(home, ".mewcode", "skills"), "user")
+		loadTierInto(c, filepath.Join(home, ".codepilot", "skills"), "user")
 	}
 
 	// Tier 3: project
-	loadTierInto(c, filepath.Join(workDir, ".mewcode", "skills"), "project")
+	loadTierInto(c, filepath.Join(workDir, ".codepilot", "skills"), "project")
 
 	return c
 }
@@ -137,9 +137,9 @@ func LoadSkills(workDir string) *Catalog {
 	c := NewCatalog()
 	c.workDir = workDir
 	if home, err := os.UserHomeDir(); err == nil {
-		loadTierEager(c, filepath.Join(home, ".mewcode", "skills"), "user")
+		loadTierEager(c, filepath.Join(home, ".codepilot", "skills"), "user")
 	}
-	loadTierEager(c, filepath.Join(workDir, ".mewcode", "skills"), "project")
+	loadTierEager(c, filepath.Join(workDir, ".codepilot", "skills"), "project")
 	return c
 }
 

@@ -14,11 +14,11 @@ import (
 	"testing"
 	"time"
 
-	"mewcode/internal/conversation"
-	"mewcode/internal/llm"
-	"mewcode/internal/prompt"
-	"mewcode/internal/skills"
-	"mewcode/internal/tools"
+	"codepilot/internal/conversation"
+	"codepilot/internal/llm"
+	"codepilot/internal/prompt"
+	"codepilot/internal/skills"
+	"codepilot/internal/tools"
 )
 
 // --- Mock infrastructure ---
@@ -534,10 +534,10 @@ Output files directly using WriteFile.
 
 func TestSkillCreatorOutputsToCorrectDirectory(t *testing.T) {
 	// Simulates: user invokes /skill-creator → provides details →
-	// agent creates the new skill → verify it lands in .mewcode/skills/, not root
+	// agent creates the new skill → verify it lands in .codepilot/skills/, not root
 
 	workDir := t.TempDir()
-	skillsDir := filepath.Join(workDir, ".mewcode", "skills")
+	skillsDir := filepath.Join(workDir, ".codepilot", "skills")
 	os.MkdirAll(skillsDir, 0o755)
 
 	// Set up skill-creator skill
@@ -550,8 +550,8 @@ description: Create new skills
 
 # Skill Creator
 
-New skills MUST be created under the .mewcode/skills/ directory.
-The full path should be .mewcode/skills/<skill-name>/SKILL.md.
+New skills MUST be created under the .codepilot/skills/ directory.
+The full path should be .codepilot/skills/<skill-name>/SKILL.md.
 `), 0o644)
 
 	catalog, _ := skills.LoadFromDirectory(skillsDir)
@@ -569,7 +569,7 @@ The full path should be .mewcode/skills/<skill-name>/SKILL.md.
 				llm.StreamEnd{StopReason: "end_turn"},
 			}
 		},
-		// Round 2: user describes, agent creates the skill in .mewcode/skills/
+		// Round 2: user describes, agent creates the skill in .codepilot/skills/
 		func(msgs []conversation.Message) []llm.StreamEvent {
 			last := msgs[len(msgs)-1]
 			if !strings.Contains(last.Content, "git") {
@@ -640,7 +640,7 @@ Help the user with git operations:
 	text2, _ := runConversationRound(ag, conv, "a git helper that helps with branching, rebasing and conflicts")
 	t.Logf("Agent (round 2): %s", text2)
 
-	// THE KEY CHECK: new skill was created inside .mewcode/skills/, NOT in project root
+	// THE KEY CHECK: new skill was created inside .codepilot/skills/, NOT in project root
 	if _, err := os.Stat(newSkillFile); os.IsNotExist(err) {
 		t.Fatalf("skill file not created at expected path: %s", newSkillFile)
 	}
@@ -824,14 +824,14 @@ func TestRealSkillsLoadAndRunSimulation(t *testing.T) {
 	// Load the actual installed skills and verify end-to-end simulation works
 	wd, _ := os.Getwd()
 	for wd != "/" {
-		if _, err := os.Stat(filepath.Join(wd, ".mewcode", "skills")); err == nil {
+		if _, err := os.Stat(filepath.Join(wd, ".codepilot", "skills")); err == nil {
 			break
 		}
 		wd = filepath.Dir(wd)
 	}
-	skillsDir := filepath.Join(wd, ".mewcode", "skills")
+	skillsDir := filepath.Join(wd, ".codepilot", "skills")
 	if _, err := os.Stat(skillsDir); os.IsNotExist(err) {
-		t.Skip("No .mewcode/skills directory")
+		t.Skip("No .codepilot/skills directory")
 	}
 
 	catalog, _ := skills.LoadFromDirectory(skillsDir)

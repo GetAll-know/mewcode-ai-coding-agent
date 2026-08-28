@@ -15,14 +15,14 @@ import (
 )
 
 // TestMain points every teams test at a throwaway mailbox root so
-// running the suite doesn't litter the repo with .mewcode/teams/
+// running the suite doesn't litter the repo with .codepilot/teams/
 // directories.
 func TestMain(m *testing.M) {
-	tmp, err := os.MkdirTemp("", "mewcode-teams-test-")
+	tmp, err := os.MkdirTemp("", "codepilot-teams-test-")
 	if err != nil {
 		panic(err)
 	}
-	_ = os.Setenv("MEWCODE_TEAMS_DIR", filepath.Join(tmp, "teams"))
+	_ = os.Setenv("CODEPILOT_TEAMS_DIR", filepath.Join(tmp, "teams"))
 	code := m.Run()
 	_ = os.RemoveAll(tmp)
 	os.Exit(code)

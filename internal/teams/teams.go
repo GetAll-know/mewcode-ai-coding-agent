@@ -13,10 +13,10 @@ import (
 	"sync"
 	"time"
 
-	"mewcode/internal/agent"
-	"mewcode/internal/conversation"
-	"mewcode/internal/llm"
-	"mewcode/internal/tools"
+	"codepilot/internal/agent"
+	"codepilot/internal/conversation"
+	"codepilot/internal/llm"
+	"codepilot/internal/tools"
 )
 
 type TeamMode string
@@ -27,11 +27,11 @@ const (
 )
 
 func teamsBaseDir() string {
-	if dir := os.Getenv("MEWCODE_TEAMS_DIR"); dir != "" {
+	if dir := os.Getenv("CODEPILOT_TEAMS_DIR"); dir != "" {
 		return dir
 	}
 	wd, _ := os.Getwd()
-	return filepath.Join(wd, ".mewcode", "teams")
+	return filepath.Join(wd, ".codepilot", "teams")
 }
 
 type Member struct {

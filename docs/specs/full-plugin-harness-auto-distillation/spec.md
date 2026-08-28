@@ -1,4 +1,4 @@
-# MewCode 全插件化与 Skill 自动蒸馏 Spec
+# CodePilot 全插件化与 Skill 自动蒸馏 Spec
 
 > 状态：Proposed  
 > 阶段：Phase 2  
@@ -7,7 +7,7 @@
 
 ## 1. 北极星
 
-把 MewCode 从“已经有插件框架，但核心对象仍由 TUI 手工组装”的状态，升级为真正由插件声明、发现、依赖解析和生命周期管理驱动的 Agent Harness；同时把已经存在的 Skill Evolution 能力接入主运行链，使一次高质量会话能够在安全、可追踪、可恢复的前提下自动沉淀为候选 Skill，并经过审核或灰度后投入使用。
+把 CodePilot 从“已经有插件框架，但核心对象仍由 TUI 手工组装”的状态，升级为真正由插件声明、发现、依赖解析和生命周期管理驱动的 Agent Harness；同时把已经存在的 Skill Evolution 能力接入主运行链，使一次高质量会话能够在安全、可追踪、可恢复的前提下自动沉淀为候选 Skill，并经过审核或灰度后投入使用。
 
 这里的“一切皆插件”不是把每个 Java 类都改成插件，而是：**所有可替换的运行时能力、扩展点和生命周期单元都通过插件提供；领域对象和数据结构仍保持普通 Java 类。**
 
@@ -292,7 +292,7 @@ skillEvolution:
 
 满足以下条件才认为本阶段完成：
 
-1. `MewCodeModel` 或其他 UI 类不再直接创建 LLM、Agent、工具注册表、权限、MCP、记忆、Skill Provider 和 Evolution 组件；
+1. `CodePilotModel` 或其他 UI 类不再直接创建 LLM、Agent、工具注册表、权限、MCP、记忆、Skill Provider 和 Evolution 组件；
 2. 新增一种 LLM、工具集合或 Skill 策略时，无须修改 UI 和 Agent 主循环；
 3. 插件缺失、重复服务、循环依赖和作用域违规能在启动阶段给出可定位错误；
 4. 配置关闭时不启动 Evolution Worker、不创建蒸馏任务、不产生候选或版本；

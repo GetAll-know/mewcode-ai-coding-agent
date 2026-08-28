@@ -1,4 +1,4 @@
-# MewCode 全插件化与 Skill 自动蒸馏验收清单
+# CodePilot 全插件化与 Skill 自动蒸馏验收清单
 
 > 本清单用于最终验收，不替代 `tasks.md`。所有阻断项必须有测试、日志、截图或产物证据；无法验证的项目不得勾选。
 
@@ -33,7 +33,7 @@
 
 ## D. UI 与组合根解耦
 
-- [ ] `MewCodeModel` 只依赖 `ApplicationRuntime` 和展示 DTO
+- [ ] `CodePilotModel` 只依赖 `ApplicationRuntime` 和展示 DTO
 - [x] UI 不直接创建 LLM Client 或具体 Provider
 - [x] UI 不直接创建 Agent、ToolRegistry、PermissionChecker 或 Hook Engine
 - [x] UI 不直接创建 MCP、Memory、Skill Provider 或 Evolution 组件
@@ -227,7 +227,7 @@
 | 依赖解析 | `PluginManagerTest.descriptorIsResolvedOnceAndReusedAcrossGraphMountAndClose` | 描述符在校验、拓扑、作用域、挂载和关闭全周期只读取一次 |
 | 最终构建 | `gradlew.bat test shadowJar --offline --no-daemon` | 98 类、285 测试；JAR 100,528,202 bytes；SHA-256 `12C640C1AA10479504DA604E37B395936F123C2F8F702749AFBBE92466D220E4` |
 | 单元/集成测试 | `gradlew.bat test shadowJar --offline --no-daemon` | 98 个测试类、285 个测试，0 失败/错误/跳过 |
-| 打包 | `build/libs/mewcode.jar` | 100,517,222 bytes；SHA-256 `005985636E549639416227A3C0089B77558B5F1F0E6FA5F94E8E624919AD4788` |
+| 打包 | `build/libs/codepilot.jar` | 100,517,222 bytes；SHA-256 `005985636E549639416227A3C0089B77558B5F1F0E6FA5F94E8E624919AD4788` |
 | 自动蒸馏 E2E | `EvolutionReviewActivationE2ETest`、`CanaryFeedbackPluginTest` | 生成、审核、真实路由、反馈、推广/拒绝与安装通过 |
 | 崩溃恢复 | `DistillationJobStoreTest`、`SkillInstallationPluginTest` | 租约过期、损坏隔离、移动失败恢复通过；磁盘满待部署环境演练 |
 | 安全与脱敏 | `TrajectorySecurityTest`、`CredentialScannerTest`、`SkillSynthesisServiceTest` | 递归脱敏、凭据扫描、生成门禁通过 |
@@ -238,4 +238,4 @@
 
 ## 验收说明
 
-`MewCodeModel` 已通过 `ProfileRuntimeLauncher` 消除组合根职责，并只从 `ProfileApplicationRuntime` 获取运行时能力；其会话交互仍保留 Agent、权限、记忆和工具的类型引用，用于流式事件、权限弹窗、AskUser 和恢复 UI。该项属于后续门面化工作，当前不作为本轮自动蒸馏链路的阻断项。架构测试会持续禁止 TUI 构造核心实现、导入插件内核和绕过唯一生产组合根。
+`CodePilotModel` 已通过 `ProfileRuntimeLauncher` 消除组合根职责，并只从 `ProfileApplicationRuntime` 获取运行时能力；其会话交互仍保留 Agent、权限、记忆和工具的类型引用，用于流式事件、权限弹窗、AskUser 和恢复 UI。该项属于后续门面化工作，当前不作为本轮自动蒸馏链路的阻断项。架构测试会持续禁止 TUI 构造核心实现、导入插件内核和绕过唯一生产组合根。

@@ -12,7 +12,7 @@ import (
 	"strings"
 	"testing"
 
-	"mewcode/internal/config"
+	"codepilot/internal/config"
 )
 
 // TestResolveContextWindow_FetchSuccess covers layer 2 working: a healthy

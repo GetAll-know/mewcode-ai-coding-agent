@@ -1,7 +1,7 @@
-# MewCode Web Interaction 设计规格
+# CodePilot Web Interaction 设计规格
 
 > 状态：待评审，尚未开始实现  
-> 适用范围：`2_mewcode-java` Java 主运行时与新增 Web 前端  
+> 适用范围：`2_codepilot-java` Java 主运行时与新增 Web 前端  
 > 目标：在保留终端交互的前提下，提供可恢复、可观察、权限一致的浏览器工作台。
 
 ## 1. 结论
@@ -29,14 +29,14 @@ Web 适配器  ─┘                                           ├─ Agent / T
 
 ## 2. 背景与问题
 
-当前入口 `MewCode.main` 创建 `MewCodeModel`，所有交互发生在终端。终端适合快速操作，但存在以下限制：
+当前入口 `CodePilot.main` 创建 `CodePilotModel`，所有交互发生在终端。终端适合快速操作，但存在以下限制：
 
 - 长对话、工具调用、思考状态和文件变更混排，扫描成本高；
 - 权限确认、用户追问、多 Agent 状态只能在单一终端区域展示；
 - 页面刷新式的历史浏览、筛选和跨会话导航不便；
 - 当前 `ProfileApplicationRuntime` 仍暴露部分具体运行对象，展示层边界尚未完全收窄。
 
-Web 化不能通过把 `MewCodeModel` 搬进浏览器解决。正确路径是先补齐稳定的应用服务契约，让终端和 Web 使用相同命令与事件投影。
+Web 化不能通过把 `CodePilotModel` 搬进浏览器解决。正确路径是先补齐稳定的应用服务契约，让终端和 Web 使用相同命令与事件投影。
 
 ## 3. 目标与非目标
 
@@ -368,8 +368,8 @@ web:
 建议目录：
 
 ```text
-src/main/java/com/mewcode/web/       Web 插件、协议、认证和事件桥接
-src/test/java/com/mewcode/web/       契约、安全、恢复和集成测试
+src/main/java/com/codepilot/web/       Web 插件、协议、认证和事件桥接
+src/test/java/com/codepilot/web/       契约、安全、恢复和集成测试
 web-ui/                              React/TypeScript/Vite 独立前端工程
 src/main/resources/web/              仅存放构建后静态资源
 ```

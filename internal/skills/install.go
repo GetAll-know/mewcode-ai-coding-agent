@@ -149,7 +149,7 @@ func (f *fetcher) listContents(src *SkillSource, subpath string) ([]contentEntry
 		f.apiBase, src.Owner, src.Repo, subpath, url.QueryEscape(src.Ref))
 	req, _ := http.NewRequest("GET", endpoint, nil)
 	req.Header.Set("Accept", "application/vnd.github+json")
-	req.Header.Set("User-Agent", "mewcode-install-skill")
+	req.Header.Set("User-Agent", "codepilot-install-skill")
 	resp, err := f.client.Do(req)
 	if err != nil {
 		return nil, fmt.Errorf("contents API: %w", err)
@@ -207,7 +207,7 @@ func (f *fetcher) fetchBlob(e contentEntry) ([]byte, error) {
 		return nil, fmt.Errorf("no download_url for %s", e.Path)
 	}
 	req, _ := http.NewRequest("GET", e.DownloadURL, nil)
-	req.Header.Set("User-Agent", "mewcode-install-skill")
+	req.Header.Set("User-Agent", "codepilot-install-skill")
 	resp, err := f.client.Do(req)
 	if err != nil {
 		return nil, err
@@ -229,7 +229,7 @@ type InstallReport struct {
 }
 
 // Install pulls the skill at src into installRoot/<src.Name>/. installRoot
-// is expected to be the user-global skills tier (~/.mewcode/skills/) so
+// is expected to be the user-global skills tier (~/.codepilot/skills/) so
 // installs are reused across projects.
 //
 // Writes are atomic at the directory level: we first stage into a sibling
@@ -364,14 +364,14 @@ func validateSkillName(name string) error {
 	return nil
 }
 
-// UserSkillsRoot returns ~/.mewcode/skills, creating the parent if needed
+// UserSkillsRoot returns ~/.codepilot/skills, creating the parent if needed
 // so callers don't have to repeat the dance.
 func UserSkillsRoot() (string, error) {
 	home, err := os.UserHomeDir()
 	if err != nil {
 		return "", fmt.Errorf("locate home dir: %w", err)
 	}
-	root := filepath.Join(home, ".mewcode", "skills")
+	root := filepath.Join(home, ".codepilot", "skills")
 	if err := os.MkdirAll(root, 0o755); err != nil {
 		return "", err
 	}

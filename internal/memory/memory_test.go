@@ -13,11 +13,11 @@ import (
 )
 
 func TestGetAutoMemPath(t *testing.T) {
-	t.Setenv("MEWCODE_REMOTE_MEMORY_DIR", "")
+	t.Setenv("CODEPILOT_REMOTE_MEMORY_DIR", "")
 	root := "/tmp/foo/project"
 	path := GetAutoMemPath(root)
-	if !strings.HasSuffix(path, "/.mewcode/memory/") {
-		t.Errorf("expected suffix /.mewcode/memory/, got: %s", path)
+	if !strings.HasSuffix(path, "/.codepilot/memory/") {
+		t.Errorf("expected suffix /.codepilot/memory/, got: %s", path)
 	}
 	if !strings.HasPrefix(path, root) {
 		t.Errorf("expected path under project root %s, got: %s", root, path)
@@ -25,7 +25,7 @@ func TestGetAutoMemPath(t *testing.T) {
 }
 
 func TestGetAutoMemPathRespectsOverride(t *testing.T) {
-	t.Setenv("MEWCODE_REMOTE_MEMORY_DIR", "/custom/memdir")
+	t.Setenv("CODEPILOT_REMOTE_MEMORY_DIR", "/custom/memdir")
 	path := GetAutoMemPath("/tmp/anything")
 	if path != "/custom/memdir/" {
 		t.Errorf("override not honored: %s", path)
@@ -33,14 +33,14 @@ func TestGetAutoMemPathRespectsOverride(t *testing.T) {
 }
 
 func TestIsAutoMemPath(t *testing.T) {
-	t.Setenv("MEWCODE_REMOTE_MEMORY_DIR", "")
+	t.Setenv("CODEPILOT_REMOTE_MEMORY_DIR", "")
 	root := "/tmp/p"
 	dir := GetAutoMemPath(root)
 	cases := map[string]bool{
 		dir + "MEMORY.md":           true,
 		dir + "foo.md":               true,
 		dir + "sub/foo.md":           true,
-		"/tmp/p/.mewcode/memoryx":    false,
+		"/tmp/p/.codepilot/memoryx":    false,
 		"/other/path/foo.md":         false,
 	}
 	for path, want := range cases {
@@ -108,7 +108,7 @@ func TestTruncateEntrypointContent(t *testing.T) {
 }
 
 func TestLoadAutoMemoryPrompt(t *testing.T) {
-	t.Setenv("MEWCODE_REMOTE_MEMORY_DIR", "")
+	t.Setenv("CODEPILOT_REMOTE_MEMORY_DIR", "")
 	t.Setenv("HOME", t.TempDir())
 	root := t.TempDir()
 	prompt := LoadAutoMemoryPrompt(root)
@@ -130,7 +130,7 @@ func TestLoadAutoMemoryPrompt(t *testing.T) {
 }
 
 func TestManagerLoadAll(t *testing.T) {
-	t.Setenv("MEWCODE_REMOTE_MEMORY_DIR", "")
+	t.Setenv("CODEPILOT_REMOTE_MEMORY_DIR", "")
 	t.Setenv("HOME", t.TempDir())
 	root := t.TempDir()
 	mgr := NewManager(root)
@@ -166,7 +166,7 @@ Body content.
 }
 
 func TestManagerClear(t *testing.T) {
-	t.Setenv("MEWCODE_REMOTE_MEMORY_DIR", "")
+	t.Setenv("CODEPILOT_REMOTE_MEMORY_DIR", "")
 	t.Setenv("HOME", t.TempDir())
 	root := t.TempDir()
 	mgr := NewManager(root)
@@ -189,7 +189,7 @@ func TestManagerClear(t *testing.T) {
 }
 
 func TestBuildSystemReminderIncludesExistingIndex(t *testing.T) {
-	t.Setenv("MEWCODE_REMOTE_MEMORY_DIR", "")
+	t.Setenv("CODEPILOT_REMOTE_MEMORY_DIR", "")
 	t.Setenv("HOME", t.TempDir())
 	root := t.TempDir()
 	mgr := NewManager(root)

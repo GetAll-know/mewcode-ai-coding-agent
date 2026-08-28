@@ -4,7 +4,7 @@
 
 ```powershell
 $env:JAVA_HOME='C:\Program Files\Eclipse Adoptium\jdk-21.0.11.10-hotspot'
-.\gradlew.bat test --tests com.mewcode.evolution.EvolutionReviewActivationE2ETest
+.\gradlew.bat test --tests com.codepilot.evolution.EvolutionReviewActivationE2ETest
 ```
 
 预期结果为 `BUILD SUCCESSFUL`。测试真实执行：规范事件 -> 脱敏 Atom -> Candidate -> 证据约束合成 -> 不可变版本 -> 显式审核 -> 原子安装 -> 新 `FileSystemSkillProvider` 加载 -> `SkillExecutor` inline 复用。

@@ -7,9 +7,9 @@
 ## 启动与唯一组合根
 
 ```text
-MewCode.main
+CodePilot.main
  -> ConfigLoader（Provider、MCP、Hook）
- -> MewCodeModel（注入 ProfileRuntimeLauncher）
+ -> CodePilotModel（注入 ProfileRuntimeLauncher）
  -> 用户选择 Provider
  -> ProfileRuntimeLauncher.Request（只描述启动输入）
  -> RuntimeBootstrap.startProfile
@@ -24,12 +24,12 @@ MewCode.main
  -> ProfileApplicationRuntime
 ```
 
-`RuntimeBootstrap.startProfile()` 是唯一生产组合根。`MewCode.main` 只注入其方法引用，TUI 不直接依赖 Bootstrap 或配置加载实现。插件禁用、缺失依赖、循环、版本约束和作用域越界均在返回运行时前失败；失败路径关闭已经挂载的插件。
+`RuntimeBootstrap.startProfile()` 是唯一生产组合根。`CodePilot.main` 只注入其方法引用，TUI 不直接依赖 Bootstrap 或配置加载实现。插件禁用、缺失依赖、循环、版本约束和作用域越界均在返回运行时前失败；失败路径关闭已经挂载的插件。
 
 ## 创建与运行会话
 
 ```text
-MewCodeModel.initializeProvider
+CodePilotModel.initializeProvider
  -> ProfileApplicationRuntime.openSession(sessionId, recover=false)
  -> SessionPlugin / SessionFactory
  -> JsonlSessionStore + EventPublishingSessionEventLog
@@ -73,7 +73,7 @@ Evolution 关闭时不等待完整蒸馏；关闭配置下不启动 Worker、不
 
 ## LegacyComponentsPlugin 状态
 
-生产源码不存在 `LegacyComponentsPlugin`。测试夹具位于 `src/test/java/com/mewcode/runtime/plugin/builtin/LegacyComponentsPlugin.java`，只注册传入的工具注册表、权限检查器和 Hook 引擎；消费者仅为 `PluginManagerTest` 的迁移/卸载契约测试。生产发现列表、ServiceLoader 资源和组合根均不引用该夹具。
+生产源码不存在 `LegacyComponentsPlugin`。测试夹具位于 `src/test/java/com/codepilot/runtime/plugin/builtin/LegacyComponentsPlugin.java`，只注册传入的工具注册表、权限检查器和 Hook 引擎；消费者仅为 `PluginManagerTest` 的迁移/卸载契约测试。生产发现列表、ServiceLoader 资源和组合根均不引用该夹具。
 
 Headless 评测入口同样通过 `RuntimeBootstrap.startProfile()` 创建 Profile、Session、Agent、权限与工具资源；评测结束由运行时逆序关闭。入口层扫描禁止直接创建这些核心对象。
 
@@ -87,7 +87,7 @@ Headless 评测入口同样通过 `RuntimeBootstrap.startProfile()` 创建 Profi
 - `SessionEventRecorder`：展示层仍直接写部分会话事件；
 - `SubAgentTaskManager`、`AgentTool`：通知和 fork Skill 交互。
 
-这些字段是 `MewCodeModel` 尚未达到“只依赖 ApplicationRuntime 与展示 DTO”的直接证据。退出条件是会话运行、事件映射、权限应答、记忆、Skill、恢复和状态查询全部进入运行时门面，并由架构测试禁止上述 import/字段。
+这些字段是 `CodePilotModel` 尚未达到“只依赖 ApplicationRuntime 与展示 DTO”的直接证据。退出条件是会话运行、事件映射、权限应答、记忆、Skill、恢复和状态查询全部进入运行时门面，并由架构测试禁止上述 import/字段。
 
 ## 离线 Fixture
 

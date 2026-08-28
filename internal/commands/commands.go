@@ -233,7 +233,7 @@ func CreateDefaultRegistry() *Registry {
 		Type:        TypeLocal,
 		Handler: func(ctx *Context) string {
 			var sb strings.Builder
-			sb.WriteString("MewCode Status\n")
+			sb.WriteString("CodePilot Status\n")
 			sb.WriteString("──────────────\n")
 			sb.WriteString(fmt.Sprintf("  Mode:      %s\n", ctx.PermissionMode()))
 			input, output := ctx.TokenCount()
@@ -353,7 +353,7 @@ func CreateDefaultRegistry() *Registry {
 		Handler: func(ctx *Context) string {
 			skills := ctx.SkillList()
 			if len(skills) == 0 {
-				return "No skills installed.\n\nAdd skills to .mewcode/skills/<skill-name>/SKILL.md"
+				return "No skills installed.\n\nAdd skills to .codepilot/skills/<skill-name>/SKILL.md"
 			}
 			var sb strings.Builder
 			sb.WriteString(fmt.Sprintf("Available skills (%d):\n\n", len(skills)))

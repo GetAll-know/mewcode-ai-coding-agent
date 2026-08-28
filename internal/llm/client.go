@@ -10,8 +10,8 @@ import (
 	"context"
 	"fmt"
 
-	"mewcode/internal/config"
-	"mewcode/internal/conversation"
+	"codepilot/internal/config"
+	"codepilot/internal/conversation"
 )
 
 type Client interface {

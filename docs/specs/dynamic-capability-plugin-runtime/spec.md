@@ -1,4 +1,4 @@
-# MewCode 能力驱动插件运行时设计规格
+# CodePilot 能力驱动插件运行时设计规格
 
 状态：Draft 0.1  
 关联任务：[`tasks.md`](./tasks.md)  
@@ -40,7 +40,7 @@
 
 | 术语 | 含义 |
 |---|---|
-| 插件 | 实现 `MewCodePlugin`、可以注册一个或多个能力的受管模块 |
+| 插件 | 实现 `CodePilotPlugin`、可以注册一个或多个能力的受管模块 |
 | 能力契约 | 由稳定 Java 接口表达的功能约定，例如 `LlmClient`、`MemoryService` |
 | 能力键 | 能力接口、限定名和作用域组成的唯一查找条件 |
 | 能力提供声明 | 插件声明自己激活后能够提供的能力及版本 |
@@ -114,17 +114,17 @@
                     Agent / Tool / Memory / Skill 消费者
 ```
 
-新增组件只位于 `com.mewcode.runtime.plugin` 及其测试包。`PluginManager` 持有并兼容暴露动态目录与协调器，
+新增组件只位于 `com.codepilot.runtime.plugin` 及其测试包。`PluginManager` 持有并兼容暴露动态目录与协调器，
 `RuntimeBootstrap` 只负责创建插件集合和提交内置插件，不把能力求解逻辑放回组合根。
 
 ## 7. 插件与能力契约
 
 ### 7.1 保持现有插件接口兼容
 
-在 `MewCodePlugin` 上增加默认能力清单方法：
+在 `CodePilotPlugin` 上增加默认能力清单方法：
 
 ```java
-public interface MewCodePlugin {
+public interface CodePilotPlugin {
     PluginDescriptor descriptor();
 
     default CapabilityManifest capabilities() {
@@ -222,7 +222,7 @@ public record CapabilityManifest(
 
 ```java
 public interface PluginCatalog {
-    PluginHandle attach(MewCodePlugin plugin, Object config) throws Exception;
+    PluginHandle attach(CodePilotPlugin plugin, Object config) throws Exception;
     DetachResult detach(String pluginId, DetachMode mode) throws Exception;
     Map<String, PluginDefinition> snapshot();
 }
@@ -445,7 +445,7 @@ detach(provider)
 | `dynamicRetryMaxBackoff` | `PT5S` | 指数退避上限 |
 | `dynamicRetryTotalTimeout` | `PT30S` | 自动重试总期限 |
 
-提供者偏好的键使用能力展示名，例如 `com.mewcode.llm.LlmClient` 或带限定名的 `com.mewcode.llm.LlmClient/default`；值为按优先顺序排列的插件编号列表。偏好只对声明 `PREFERRED_THEN_VERSION` 的需求生效，首选提供者不可用时再按兼容版本选择。
+提供者偏好的键使用能力展示名，例如 `com.codepilot.llm.LlmClient` 或带限定名的 `com.codepilot.llm.LlmClient/default`；值为按优先顺序排列的插件编号列表。偏好只对声明 `PREFERRED_THEN_VERSION` 的需求生效，首选提供者不可用时再按兼容版本选择。
 
 生产入口默认保持静态兼容行为，必须显式设置 `dynamicEnabled: true` 才接受动态写操作。协调达到动作上限时不回滚已经原子提交的插件状态，也不从目录丢弃刚加入的插件；快照标记为未稳定，后续管理操作从当前状态继续协调。
 
@@ -456,20 +456,20 @@ detach(provider)
 ```java
 public interface DynamicPluginRuntime extends AutoCloseable {
     PluginView attach(DynamicPluginManagementRequest request,
-                      MewCodePlugin plugin, Object config) throws Exception;
+                      CodePilotPlugin plugin, Object config) throws Exception;
     PluginView retry(DynamicPluginManagementRequest request,
                      String pluginId) throws Exception;
     DetachResult detach(DynamicPluginManagementRequest request,
                         String pluginId, DetachMode mode) throws Exception;
     ReplaceResult replace(DynamicPluginManagementRequest request,
-                          String pluginId, MewCodePlugin replacement,
+                          String pluginId, CodePilotPlugin replacement,
                           Object config) throws Exception;
 
     // 兼容重载仅表示进程内受信任宿主调用。
-    PluginView attach(MewCodePlugin plugin, Object config) throws Exception;
+    PluginView attach(CodePilotPlugin plugin, Object config) throws Exception;
     PluginView retry(String pluginId) throws Exception;
     DetachResult detach(String pluginId, DetachMode mode) throws Exception;
-    ReplaceResult replace(String pluginId, MewCodePlugin replacement,
+    ReplaceResult replace(String pluginId, CodePilotPlugin replacement,
                           Object config) throws Exception;
     RuntimeSnapshot snapshot();
 }
@@ -483,7 +483,7 @@ public interface DynamicPluginRuntime extends AutoCloseable {
 - 同一 Profile 的管理操作串行化；
 - 默认不向模型工具暴露插件挂载和摘除能力；
 - 管理命令不得接受任意本地路径或网络地址作为待加载代码；
-- 动态写接口只接收宿主已经构造的受信任 `MewCodePlugin` 实例，不提供网址、JAR 路径或类名加载入口；
+- 动态写接口只接收宿主已经构造的受信任 `CodePilotPlugin` 实例，不提供网址、JAR 路径或类名加载入口；
 - `replace` 失败时优先恢复旧插件，无法恢复必须明确进入降级状态。
 
 ## 16. 可观测性
@@ -511,7 +511,7 @@ public interface DynamicPluginRuntime extends AutoCloseable {
 ## 18. 安全边界
 
 - 只运行启动时受信任类路径中的代码或宿主直接提供的受信任实例；
-- 能力契约必须来自宿主允许的包和类加载器；默认允许 Java 标准包及 `com.mewcode` 稳定包，宿主可显式扩展包前缀；
+- 能力契约必须来自宿主允许的包和类加载器；默认允许 Java 标准包及 `com.codepilot` 稳定包，宿主可显式扩展包前缀；
 - 插件不能伪造系统级安全能力或覆盖不可替换能力；
 - `PermissionChecker`、数据治理和会话事实源默认标记为受保护能力，替换需要显式宿主策略；
 - 默认受保护清单同时包含插件权限策略和会话墓碑存储；宿主只能按精确插件编号授权提供者；

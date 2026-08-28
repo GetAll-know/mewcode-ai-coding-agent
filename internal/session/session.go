@@ -119,7 +119,7 @@ func NewID() string {
 }
 
 func sessionsDir(workDir string) string {
-	return filepath.Join(workDir, ".mewcode", "sessions")
+	return filepath.Join(workDir, ".codepilot", "sessions")
 }
 
 func SessionFilePath(workDir, id string) string {

@@ -1,4 +1,4 @@
-# MewCode 全插件化与 Skill 自动蒸馏任务清单
+# CodePilot 全插件化与 Skill 自动蒸馏任务清单
 
 > 使用规则：按阶段推进；完成一个可验证步骤后再勾选。任何范围变化先更新 `spec.md`，任何验收变化同步更新 `checklist.md`。
 
@@ -68,7 +68,7 @@
 
 - [x] 定义 `ApplicationRuntime` 的会话、输入、取消、状态和关闭接口
 - [x] 为 TUI 提供插件状态等只包含展示数据的 View Model/DTO；会话交互 DTO 门面化列入后续路线图
-- [x] 将 `MewCodeModel` 改为消费门面，不再充当 Composition Root
+- [x] 将 `CodePilotModel` 改为消费门面，不再充当 Composition Root
 - [x] 保留旧装配作为临时兼容路径，并增加弃用标记和删除条件
 
 **阶段输出：** 与具体能力实现解耦的应用启动和 UI 入口。

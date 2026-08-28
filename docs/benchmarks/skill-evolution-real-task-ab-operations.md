@@ -8,7 +8,7 @@
 
 ## 入口
 
-独立入口为 `com.mewcode.eval.ab.SkillAbEvaluation`，Gradle 任务为 `skillAbEvaluation`。支持：
+独立入口为 `com.codepilot.eval.ab.SkillAbEvaluation`，Gradle 任务为 `skillAbEvaluation`。支持：
 
 - `--experiment-id`
 - `--manifest`
@@ -129,7 +129,7 @@ Fixture 清单位于 `eval/skill-ab/fixture-manifest.json`。其结果只能证�
 ## 本次验证证据
 
 ```powershell
-./gradlew.bat test --tests com.mewcode.eval.ab.SkillAbEvaluationTest --no-daemon
+./gradlew.bat test --tests com.codepilot.eval.ab.SkillAbEvaluationTest --no-daemon
 ./gradlew.bat skillAbEvaluation -PskillAbDryRun=true -PskillAbOutput=build/reports/skill-ab-smoke --no-daemon
 ./gradlew.bat skillAbEvaluation -PskillAbDryRun=false -PskillAbOutput=build/reports/skill-ab-fixture --no-daemon
 ```

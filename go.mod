@@ -1,4 +1,4 @@
-module mewcode
+module codepilot
 
 go 1.25.0
 

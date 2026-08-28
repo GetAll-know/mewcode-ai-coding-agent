@@ -9,7 +9,7 @@ import (
 	"context"
 	"fmt"
 
-	"mewcode/internal/tools"
+	"codepilot/internal/tools"
 )
 
 // LoadSkillTool is the on-demand activation entry point. It's registered

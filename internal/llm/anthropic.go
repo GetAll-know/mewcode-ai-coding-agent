@@ -13,8 +13,8 @@ import (
 	"strings"
 	"time"
 
-	"mewcode/internal/config"
-	"mewcode/internal/conversation"
+	"codepilot/internal/config"
+	"codepilot/internal/conversation"
 
 	"github.com/anthropics/anthropic-sdk-go"
 	"github.com/anthropics/anthropic-sdk-go/option"
@@ -50,7 +50,7 @@ func newAnthropicClient(cfg *config.ProviderConfig, systemPrompt string) (*anthr
 	apiKey := cfg.ResolveAPIKey()
 	if apiKey == "" {
 		return nil, &AuthenticationError{
-			Message: "Anthropic API key not found. Set it in .mewcode/config.yaml or via ANTHROPIC_API_KEY env var.",
+			Message: "Anthropic API key not found. Set it in .codepilot/config.yaml or via ANTHROPIC_API_KEY env var.",
 		}
 	}
 

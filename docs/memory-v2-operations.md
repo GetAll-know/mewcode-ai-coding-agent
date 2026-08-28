@@ -109,7 +109,7 @@ Memory V2 有三种互不等价的运行模式：
 
 ```powershell
 gradle.bat memoryV2ModelEvaluation `
-  -PmemoryModelEvalConfig=.mewcode/config.yaml `
+  -PmemoryModelEvalConfig=.codepilot/config.yaml `
   -PmemoryModelEvalRepetitions=20 `
   -PmemoryModelEvalMaxOutputTokens=4096 `
   -PmemoryModelEvalTimeoutSeconds=90

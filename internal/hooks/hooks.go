@@ -435,9 +435,9 @@ func runCommand(h Hook, ctx HookContext) HookResult {
 
 	cmd := exec.CommandContext(execCtx, "bash", "-c", h.Action.Command)
 	cmd.Env = append(cmd.Environ(),
-		"MEWCODE_EVENT="+string(ctx.EventName),
-		"MEWCODE_TOOL="+ctx.ToolName,
-		"MEWCODE_FILE_PATH="+ctx.FilePath,
+		"CODEPILOT_EVENT="+string(ctx.EventName),
+		"CODEPILOT_TOOL="+ctx.ToolName,
+		"CODEPILOT_FILE_PATH="+ctx.FilePath,
 	)
 	var stdout, stderr bytes.Buffer
 	cmd.Stdout = &stdout

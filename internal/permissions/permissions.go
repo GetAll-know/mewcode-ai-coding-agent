@@ -14,7 +14,7 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"mewcode/internal/tools"
+	"codepilot/internal/tools"
 )
 
 type DecisionEffect string

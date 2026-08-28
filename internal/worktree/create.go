@@ -13,10 +13,10 @@ import (
 	"path/filepath"
 )
 
-// WorktreesDir is where all MewCode-managed worktrees live: a single directory inside the repo root
+// WorktreesDir is where all CodePilot-managed worktrees live: a single directory inside the repo root
 // that's already in .gitignore.
 func WorktreesDir(repoRoot string) string {
-	return filepath.Join(repoRoot, ".mewcode", "worktrees")
+	return filepath.Join(repoRoot, ".codepilot", "worktrees")
 }
 
 // WorktreePathFor returns the worktree directory path for slug, after flattening nested slugs
@@ -37,7 +37,7 @@ type CreateResult struct {
 }
 
 // getOrCreateWorktree creates a new git worktree for the given slug under
-// <repoRoot>/.mewcode/worktrees/, or resumes it if it already exists.
+// <repoRoot>/.codepilot/worktrees/, or resumes it if it already exists.
 //
 // Fast-resume path: ReadWorktreeHeadSha reads the .git pointer file directly (no subprocess, no
 // upward walk). On a 16M-object repo this saves ~6-8s of `git fetch` commit-graph scan that runs on

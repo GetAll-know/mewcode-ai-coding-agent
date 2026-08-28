@@ -1,4 +1,4 @@
-# MewCode 插件化 Harness 与自演进 Skill 系统任务拆解
+# CodePilot 插件化 Harness 与自演进 Skill 系统任务拆解
 
 状态：Draft 0.1  
 关联规格：[`spec.md`](./spec.md)
@@ -61,7 +61,7 @@ Java/Team benchmark 报告，以及 `test shadowJar --rerun-tasks` 成功记录�
 
 ### M1.1 核心类型
 
-- [x] 新建 `com.mewcode.runtime.plugin.MewCodePlugin`。
+- [x] 新建 `com.codepilot.runtime.plugin.CodePilotPlugin`。
 - [x] 新建 `PluginDescriptor`，包含 id、version、requires、optional、scopeSupport、configType。
 - [x] 新建幂等 `Registration` 和组合 `CompositeRegistration`。
 - [x] 新建 `PluginContext`，提供服务、事件和作用域注册入口。
@@ -100,7 +100,7 @@ Java/Team benchmark 报告，以及 `test shadowJar --rerun-tasks` 成功记录�
 - [x] 现有组件能通过适配插件挂载，但用户行为尚未改变。
 - [x] `gradlew.bat test` 和 `shadowJar` 通过。
 
-M1 证据：`com.mewcode.runtime.plugin`、`LegacyComponentsPlugin`、
+M1 证据：`com.codepilot.runtime.plugin`、`LegacyComponentsPlugin`、
 `ServiceRegistryTest`、`RegistrationTest`、`PluginManagerTest`，以及
 `test shadowJar` BUILD SUCCESSFUL（33s）。
 
@@ -164,7 +164,7 @@ M1 证据：`com.mewcode.runtime.plugin`、`LegacyComponentsPlugin`、
 - [x] 新会话完全由 SessionEvent 恢复；旧会话仍可只读恢复。
 - [x] `gradlew.bat test` 和 `shadowJar` 通过。
 
-M2 证据：`com.mewcode.session.event` 及 Projection、
+M2 证据：`com.codepilot.session.event` 及 Projection、
 `SessionEventLogTest`、`SessionProjectionTest`、`LegacySessionAdapterTest`、
 `AgentSessionEventIntegrationTest`；119 tests、0 failures，`test shadowJar --rerun-tasks`
 BUILD SUCCESSFUL（40s）。
@@ -222,7 +222,7 @@ BUILD SUCCESSFUL（40s）。
 - [x] 所有模型发起的工具调用只能经过 ToolRuntime 统一入口。
 - [x] 现有工具行为和性能基线无未解释倒退。
 
-M3 证据：`com.mewcode.tool.runtime`、Scope-aware `ToolRegistry`、
+M3 证据：`com.codepilot.tool.runtime`、Scope-aware `ToolRegistry`、
 `ToolRegistryScopeTest`、`ToolRuntimeTest`、`StreamingExecutorReliabilityTest`、
 `AgentSessionEventIntegrationTest`；128 tests、0 failures，`test shadowJar`
 BUILD SUCCESSFUL（27s）。Java benchmark 保持结果完整率和预期分类准确率 100%，
@@ -270,7 +270,7 @@ BUILD SUCCESSFUL（27s）。Java benchmark 保持结果完整率和预期分类�
 - [x] 一次请求的最终 Prompt 和 Tool Schema 可从 request/header 重建。
 - [x] 现有上下文预算相关测试通过。
 
-M4 证据：`com.mewcode.llm.provider`、`com.mewcode.prompt.assembly`、
+M4 证据：`com.codepilot.llm.provider`、`com.codepilot.prompt.assembly`、
 `CompactionProvider`/`ContextCompactorProvider`、`MemoryProvider`/`LegacyMemoryProvider`；
 `LlmProviderRegistryTest`、`PromptAssemblyTest`、`PromptContextInjectionTest`、
 `LegacyMemoryProviderTest`、`AgentSessionEventIntegrationTest`、`ContextCompactorTest`；
@@ -318,7 +318,7 @@ M4 证据：`com.mewcode.llm.provider`、`com.mewcode.prompt.assembly`、
 - [x] 现有 SubAgent/Team/Worktree 行为通过统一 Provider 入口。
 - [x] Agent Loop 不包含各 SubAgent 模式的具体分支实现。
 
-M5 证据：`com.mewcode.agent.profile`、`com.mewcode.subagent.provider`、
+M5 证据：`com.codepilot.agent.profile`、`com.codepilot.subagent.provider`、
 Agent 独立 profile/agent Scope、Scope-aware `ToolFilter` 和统一 `AgentTool` Provider 入口；
 `AgentProfileTest`、`AgentProfileScopeIntegrationTest`、`ToolFilterScopeTest`、
 `SubAgentProviderTest`、`SubAgentTaskManagerCharacterizationTest`、
@@ -330,7 +330,7 @@ Agent 独立 profile/agent Scope、Scope-aware `ToolFilter` 和统一 `AgentTool
 ### M6.1 Skill Provider
 
 - [x] 定义 SkillProvider、SkillDescriptor、SkillVersionRef。
-- [x] 适配现有 `.mewcode/skills` 文件系统加载。
+- [x] 适配现有 `.codepilot/skills` 文件系统加载。
 - [x] 使用 `SkillCatalog.loadCatalog(workDir)` 合并 builtin/user/project 层级。
 - [x] 保留按需读取和热刷新语义。
 - [x] 规范 SKILL.md frontmatter 校验并对错误 fail-loud/隔离。
@@ -448,7 +448,7 @@ M6 证据：`SkillProvider`/`FileSystemSkillProvider`、版本摘要和隔离式
 
 ### M8.4 安装与热加载
 
-- [x] `SkillInstallationPlugin` 将激活版本物化到 `.mewcode/skills`。
+- [x] `SkillInstallationPlugin` 将激活版本物化到 `.codepilot/skills`。
 - [x] 安装失败不破坏当前有效版本。
 - [x] SkillProvider 能在新会话或显式 reload 后发现版本。
 - [x] 物化目录不包含运行时 candidates/evaluation 私有数据。

@@ -33,7 +33,7 @@
 /evolution-cleanup [--apply --confirm]
 ```
 
-所有写命令都是 LOCAL，不会作为聊天 Prompt 隐式执行。重新生成要求精确候选、非空审核理由和显式确认；理由先脱敏，再传给合成策略并写入决定审计，生成物仍经过完整安全验证和不可变保存。main 激活后由 `SkillInstallationPlugin` 使用临时目录和替换式移动物化到 `.mewcode/skills/<name>`；失败时恢复旧目录，运行时 candidates/evaluations 不会复制进去。
+所有写命令都是 LOCAL，不会作为聊天 Prompt 隐式执行。重新生成要求精确候选、非空审核理由和显式确认；理由先脱敏，再传给合成策略并写入决定审计，生成物仍经过完整安全验证和不可变保存。main 激活后由 `SkillInstallationPlugin` 使用临时目录和替换式移动物化到 `.codepilot/skills/<name>`；失败时恢复旧目录，运行时 candidates/evaluations 不会复制进去。
 
 ## Canary 与回滚
 

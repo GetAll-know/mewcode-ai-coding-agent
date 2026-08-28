@@ -3,7 +3,7 @@
 // Agent网站：xiaolinnote.com
 // 简历模版：jianli.xiaolinnote.com
 
-// Package compact implements MewCode's Layer 2 context management:
+// Package compact implements CodePilot's Layer 2 context management:
 // an LLM-driven full-conversation summary, gated by token ratio (default
 // >80% of context window). Replaces the entire conversation with a summary
 // message + a continuation acknowledgement. Also reachable via ForceCompact
@@ -20,9 +20,9 @@ import (
 	"fmt"
 	"strings"
 
-	"mewcode/internal/conversation"
-	"mewcode/internal/llm"
-	"mewcode/internal/session"
+	"codepilot/internal/conversation"
+	"codepilot/internal/llm"
+	"codepilot/internal/session"
 )
 
 const (

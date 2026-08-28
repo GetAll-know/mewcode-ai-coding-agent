@@ -22,7 +22,7 @@ param(
 $ErrorActionPreference = "Stop"
 $repoRoot = Split-Path -Parent $PSScriptRoot
 if ([string]::IsNullOrWhiteSpace($ConfigPath)) {
-    $ConfigPath = Join-Path $repoRoot ".mewcode\config.yaml"
+    $ConfigPath = Join-Path $repoRoot ".codepilot\config.yaml"
 }
 if ([string]::IsNullOrWhiteSpace($DatasetPath)) {
     $DatasetPath = Join-Path $PSScriptRoot "public\Multi-SWE-bench-flash\multi_swe_bench_flash.jsonl"
@@ -32,7 +32,7 @@ $ConfigPath = (Get-Item -LiteralPath $ConfigPath).FullName
 $DatasetPath = (Get-Item -LiteralPath $DatasetPath).FullName
 $JavaExe = (Get-Item -LiteralPath $JavaExe).FullName
 $GitBashExe = (Get-Item -LiteralPath $GitBashExe).FullName
-$jarPath = (Get-Item -LiteralPath (Join-Path $repoRoot "build\libs\mewcode.jar")).FullName
+$jarPath = (Get-Item -LiteralPath (Join-Path $repoRoot "build\libs\codepilot.jar")).FullName
 $python = (Get-Command python).Source
 $env:PATH = (Split-Path -Parent $JavaExe) + ";" + (Split-Path -Parent $GitBashExe) + ";" + $env:PATH
 
@@ -90,9 +90,9 @@ foreach ($task in $tasks) {
     & git -C $workDir init | Out-Null
     & git -C $workDir config core.longpaths true
     & git -C $workDir config user.email "benchmark@example.com"
-    & git -C $workDir config user.name "MewCode Public Evaluation"
+    & git -C $workDir config user.name "CodePilot Public Evaluation"
     if ($Lane -ne "no-skill") {
-        $skillParent = Join-Path $workDir ".mewcode\skills"
+        $skillParent = Join-Path $workDir ".codepilot\skills"
         New-Item -ItemType Directory -Force -Path $skillParent | Out-Null
         Copy-Item -LiteralPath $SkillDirectory -Destination (Join-Path $skillParent $SkillName) -Recurse
     }
@@ -104,7 +104,7 @@ foreach ($task in $tasks) {
     $started = Get-Date
     Push-Location $workDir
     try {
-        $agentArgs = @("-Dmewcode.bash=$GitBashExe", "-cp", $jarPath, "com.mewcode.eval.HeadlessAgentRunner",
+        $agentArgs = @("-Dcodepilot.bash=$GitBashExe", "-cp", $jarPath, "com.codepilot.eval.HeadlessAgentRunner",
             "--config", $ConfigPath,
             "--prompt-file", $task.prompt_path,
             "--result-file", $agentResultPath,

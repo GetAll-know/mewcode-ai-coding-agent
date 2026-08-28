@@ -22,7 +22,7 @@ type entry struct {
 }
 
 func historyFilePath(dir string) string {
-	return filepath.Join(dir, ".mewcode", "prompt_history.jsonl")
+	return filepath.Join(dir, ".codepilot", "prompt_history.jsonl")
 }
 
 func Load(dir string) []string {

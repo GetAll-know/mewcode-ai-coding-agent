@@ -55,17 +55,17 @@ func LoadDir(dir string) []*Command {
 	return cmds
 }
 
-// LoadUserCommands merges file-based commands from two search paths: 1. ~/.mewcode/commands/ (user
-// global) 2. $workDir/.mewcode/commands/ (project).
+// LoadUserCommands merges file-based commands from two search paths: 1. ~/.codepilot/commands/ (user
+// global) 2. $workDir/.codepilot/commands/ (project).
 //
 // Later sources override earlier ones on name collision.
 func LoadUserCommands(workDir string) []*Command {
 	var dirs []string
 	if home, err := os.UserHomeDir(); err == nil {
-		dirs = append(dirs, filepath.Join(home, ".mewcode", "commands"))
+		dirs = append(dirs, filepath.Join(home, ".codepilot", "commands"))
 	}
 	dirs = append(dirs,
-		filepath.Join(workDir, ".mewcode", "commands"),
+		filepath.Join(workDir, ".codepilot", "commands"),
 	)
 
 	merged := map[string]*Command{}

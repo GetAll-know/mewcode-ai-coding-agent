@@ -10,7 +10,7 @@ import (
 	"fmt"
 	"strings"
 
-	"mewcode/internal/worktree"
+	"codepilot/internal/worktree"
 )
 
 // ExitWorktreeTool exits a worktree session created by EnterWorktree and restores the original

@@ -12,11 +12,11 @@ import (
 	"sync"
 	"time"
 
-	"mewcode/internal/agent"
-	"mewcode/internal/conversation"
-	"mewcode/internal/llm"
-	"mewcode/internal/permissions"
-	"mewcode/internal/tools"
+	"codepilot/internal/agent"
+	"codepilot/internal/conversation"
+	"codepilot/internal/llm"
+	"codepilot/internal/permissions"
+	"codepilot/internal/tools"
 )
 
 type TaskStatus string
@@ -209,8 +209,8 @@ type SubAgentSpec struct {
 	// InitialPrompt is prepended to the first user turn.
 	InitialPrompt string
 
-	// OmitMewcodeMd drops the MEWCODE.md hierarchy from this agent's userContext.
-	OmitMewcodeMd bool
+	// OmitCodepilotMd drops the CODEPILOT.md hierarchy from this agent's userContext.
+	OmitCodepilotMd bool
 
 	// Skills are skill names to preload when the sub-agent starts.
 	Skills []string

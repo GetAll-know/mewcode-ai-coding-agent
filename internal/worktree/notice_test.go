@@ -12,7 +12,7 @@ import (
 )
 
 func TestBuildWorktreeNotice(t *testing.T) {
-	notice := BuildWorktreeNotice("/home/user/project", "/home/user/project/.mewcode/worktrees/agent-a1234567")
+	notice := BuildWorktreeNotice("/home/user/project", "/home/user/project/.codepilot/worktrees/agent-a1234567")
 
 	// Must contain both paths
 	if !strings.Contains(notice, "/home/user/project") {

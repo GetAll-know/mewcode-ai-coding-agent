@@ -2,7 +2,7 @@
 
 ## 结论
 
-在 5 个独立 Java 修复任务上，`deepseek-v4-flash` 通过 MewCode Java Agent 自主读取代码、调用工具、修改实现并运行可见测试，最终由运行后才注入的隐藏测试验收，取得 **5/5 任务通过（Pass@1 100%）**。全部提交均编译成功，无超时。
+在 5 个独立 Java 修复任务上，`deepseek-v4-flash` 通过 CodePilot Java Agent 自主读取代码、调用工具、修改实现并运行可见测试，最终由运行后才注入的隐藏测试验收，取得 **5/5 任务通过（Pass@1 100%）**。全部提交均编译成功，无超时。
 
 > 该结果是小规模自建任务集的单次评测，用于验证项目端到端工程能力，不等同于 SWE-bench、HumanEval 等公开基准成绩，也不代表更大样本下仍能保持 100%。
 
@@ -13,7 +13,7 @@
 | 评测时间 | 2026-08-10 |
 | 模型 | `deepseek-v4-flash` |
 | 协议 | OpenAI-compatible SSE |
-| Agent | MewCode Java Headless Agent |
+| Agent | CodePilot Java Headless Agent |
 | 任务数量 | 5 |
 | 单题最大时间 | 600 秒 |
 | 验收方式 | `javac` 编译 + 运行后注入的隐藏 Java 测试 |

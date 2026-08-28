@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"mewcode/internal/conversation"
+	"codepilot/internal/conversation"
 )
 
 // oneToolResultMsg builds a conv with a single user message carrying the

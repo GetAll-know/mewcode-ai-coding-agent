@@ -103,14 +103,14 @@ if ($Lane -ne 'no-skill') {
     $sourceSkill = (Get-Item -LiteralPath ([string]$skill.source_directory)).FullName
     $sourceMarkdown = Join-Path $sourceSkill 'SKILL.md'
     if ((Get-TextSha256 $sourceMarkdown) -ne [string]$skill.content_sha256) { throw 'Frozen Skill content hash mismatch' }
-    $skillTarget = Join-Path $workDir ('.mewcode\skills\' + $skillName)
+    $skillTarget = Join-Path $workDir ('.codepilot\skills\' + $skillName)
     New-Item -ItemType Directory -Force -Path (Split-Path -Parent $skillTarget) | Out-Null
     Copy-Item -LiteralPath $sourceSkill -Destination $skillTarget -Recurse
 }
 
 & git -C $workDir init | Out-Null
 & git -C $workDir config user.email 'benchmark@example.com'
-& git -C $workDir config user.name 'MewCode Skill Evaluation'
+& git -C $workDir config user.name 'CodePilot Skill Evaluation'
 & git -C $workDir add .
 & git -C $workDir commit -m 'frozen baseline snapshot' | Out-Null
 
@@ -125,7 +125,7 @@ $configPath = (Get-Item -LiteralPath ([string]$manifestData.config_path)).FullNa
 $agentStarted = Get-Date
 Push-Location $workDir
 try {
-    $agentArgs = @('-cp',$jarPath,'com.mewcode.eval.HeadlessAgentRunner','--config',$configPath,
+    $agentArgs = @('-cp',$jarPath,'com.codepilot.eval.HeadlessAgentRunner','--config',$configPath,
         '--prompt-file',$promptPath,'--result-file',$agentResultPath,'--trace-file',$tracePath,
         '--timeout-seconds',[string]$manifestData.timeout_seconds,'--max-iterations',[string]$manifestData.max_iterations,
         '--lane',$Lane)

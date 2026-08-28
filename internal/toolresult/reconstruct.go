@@ -6,7 +6,7 @@
 
 package toolresult
 
-import "mewcode/internal/conversation"
+import "codepilot/internal/conversation"
 
 // Reconstruct rebuilds state from a transcript: seed SeenIDs with every
 // candidate tool_use_id present in messages (anything visible at this point

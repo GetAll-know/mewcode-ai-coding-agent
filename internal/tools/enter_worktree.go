@@ -11,7 +11,7 @@ import (
 	"encoding/hex"
 	"fmt"
 
-	"mewcode/internal/worktree"
+	"codepilot/internal/worktree"
 )
 
 // EnterWorktreeTool creates an isolated git worktree and switches the session into it.

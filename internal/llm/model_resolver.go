@@ -6,7 +6,7 @@
 
 package llm
 
-import "mewcode/internal/config"
+import "codepilot/internal/config"
 
 var modelAliases = map[string]string{
 

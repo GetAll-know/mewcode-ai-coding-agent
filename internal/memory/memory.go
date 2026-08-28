@@ -16,13 +16,13 @@ import (
 
 // Manager wraps the dual auto-memory directories (user-level + project-level).
 // It is a thin coordinator: the actual save/load happens via the agent's
-// Write/Read tools (per MewCode's reference architecture). This struct exists
+// Write/Read tools (per CodePilot's reference architecture). This struct exists
 // to give the TUI a stable handle for system-prompt building and for the
 // `/memory` slash command (list / clear).
 type Manager struct {
 	projectRoot string
-	userMemDir  string // ~/.mewcode/memory/ — user/feedback type memories
-	memDir      string // <projectRoot>/.mewcode/memory/ — project/reference type memories
+	userMemDir  string // ~/.codepilot/memory/ — user/feedback type memories
+	memDir      string // <projectRoot>/.codepilot/memory/ — project/reference type memories
 }
 
 // NewManager creates a Manager for the given project root. Resolves both

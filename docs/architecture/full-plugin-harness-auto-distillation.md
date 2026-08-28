@@ -6,13 +6,13 @@
 
 ## 启动与配置
 
-`MewCodeModel` 初始化时读取 `.mewcode/runtime.yaml`（也可通过 `mewcode.runtime.config` 指定路径），由 `ConfigSnapshotLoader` 校验未知字段、类型、范围和跨字段约束。`enabled=false` 是安全默认值，此时协调器插件不会订阅事件、创建线程或写任务文件。
+`CodePilotModel` 初始化时读取 `.codepilot/runtime.yaml`（也可通过 `codepilot.runtime.config` 指定路径），由 `ConfigSnapshotLoader` 校验未知字段、类型、范围和跨字段约束。`enabled=false` 是安全默认值，此时协调器插件不会订阅事件、创建线程或写任务文件。
 
 ## 会话结束链
 
 会话日志先写入 `session/ended` 并刷新文件，再由 `EventPublishingSessionEventLog` 发布 `SessionEnded`。`DistillationCoordinatorPlugin` 使用 `sessionId:pipelineVersion:policyVersion` 创建幂等任务。任务存储支持租约领取、过期回收、有限重试和死信。
 
-进程重启时，协调器扫描 `.mewcode/sessions/*.events.jsonl`，按 SessionHeader 的 Profile 过滤后，为已经结束但尚未入队的会话补建任务；旧会话归入 `default`，已存在的幂等键不会重复创建。Worker 读取完整事件后执行资格判断、递归脱敏、原子化和候选路由。`autoGenerate=true` 时，达到审核门槛的候选使用脱敏证据合成并验证，随后保存内容寻址的不可变版本；`autoCanary=true` 还要求已有 main 回滚点，验证后的版本只进入 staging。
+进程重启时，协调器扫描 `.codepilot/sessions/*.events.jsonl`，按 SessionHeader 的 Profile 过滤后，为已经结束但尚未入队的会话补建任务；旧会话归入 `default`，已存在的幂等键不会重复创建。Worker 读取完整事件后执行资格判断、递归脱敏、原子化和候选路由。`autoGenerate=true` 时，达到审核门槛的候选使用脱敏证据合成并验证，随后保存内容寻址的不可变版本；`autoCanary=true` 还要求已有 main 回滚点，验证后的版本只进入 staging。
 
 `CanaryFeedbackPlugin` 订阅真实 SessionEvent，按 Session 缓存调用轨迹，并在 `SessionEnded` 后用 `skill/invoked` 中记录的精确版本与实际路由组生成幂等评价。主路与灰度路使用同一评分口径；样本不足保持 staging，安全失败拒绝，达标后更新 main 并调用原子安装。观察起点取 `promote-staging` 审计时间，避免把单次会话开始时间误当作灰度周期。
 

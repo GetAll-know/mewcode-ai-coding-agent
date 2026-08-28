@@ -1,4 +1,4 @@
-# MewCode 能力驱动插件运行时验收清单
+# CodePilot 能力驱动插件运行时验收清单
 
 状态：Draft 0.1  
 关联规格：[`spec.md`](./spec.md)  
@@ -25,7 +25,7 @@
 
 ## 3. 兼容性
 
-- [x] 现有 `MewCodePlugin` 实现无需立即修改即可运行。
+- [x] 现有 `CodePilotPlugin` 实现无需立即修改即可运行。
 - [x] 现有 `PluginDescriptor` 构造方式保持兼容。
 - [x] 旧 `requires/optional` 通过内部 `LegacyPluginPresence` 合成能力保持原语义。
 - [x] 旧可选依赖存在时保留装载顺序，不存在时不阻止消费者激活。

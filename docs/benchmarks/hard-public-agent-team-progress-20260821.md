@@ -132,7 +132,7 @@ R14 是当前最接近严格成功的证据，但“同一 Team 运行正常结�
 - `SpawnDispatcher` 增加实现约束：前两轮允许定位，第三轮前必须开始编辑；优先最小完整实现，禁止宽泛探索。
 - 审计发现 `BashTool` 先顺序读取 stdout/stderr，再调用 `waitFor`，Gradle 子进程可因此阻塞并绕过超时。现已改为并发消费两个管道并在等待进程时执行超时控制。
 - R18 暴露新的空补丁假阳性：Team 仅 3 轮、54 秒就 `completed=true`，但队友尚未交付、candidate.patch 为空。`HeadlessAgentRunner` 现会在 Team 仍有活跃成员时自动续接 mailbox 提醒，禁止自然语言早退。
-- 脚本现用 `git add -N` 加 `git diff` 收集未跟踪源/测试文件，同时排除 `.mewcode`；避免新增 resolver 文件从 candidate.patch 中丢失。
+- 脚本现用 `git add -N` 加 `git diff` 收集未跟踪源/测试文件，同时排除 `.codepilot`；避免新增 resolver 文件从 candidate.patch 中丢失。
 - R19/R20 仍在 Lead 32 轮上限前未正常结束，但 R20 的候选工作区包含新增 resolver 文件，独立通过 `:compileJava :junit-jupiter:compileJava :junit-jupiter:test`，约 88 秒。由于 Team `completed=false`，两轮均不计为成功。
 
 当前最强证据仍是 R14 的完整质量补丁和 R20 的完整候选补丁；尚缺同一 Team 运行的正常完成证据。
@@ -140,7 +140,7 @@ R14 是当前最接近严格成功的证据，但“同一 Team 运行正常结�
 ### R18-R21：完成状态与候选质量门禁
 
 - R18 曾出现 54 秒、`completed=true` 但 `candidate.patch` 为空的假阳性。根因是 Team 创建/派工异步，Lead 在成员注册前自然结束；仅检查 active teammate 不足以作为完成条件。
-- `HeadlessAgentRunner` 现要求 Team 同时满足“队友全部报告完成”和“共享工作区存在非 `.mewcode` 的真实代码/测试改动”，否则自动续接最多 8 次集成提醒。
+- `HeadlessAgentRunner` 现要求 Team 同时满足“队友全部报告完成”和“共享工作区存在非 `.codepilot` 的真实代码/测试改动”，否则自动续接最多 8 次集成提醒。
 - R19/R20 仍在 32 轮上限前未完成；R20 候选 patch 已修复未跟踪文件收集并独立通过编译与 Jupiter 测试。
 - R21 在新门禁下产生了 10 KB 候选 patch，包含核心和 Jupiter resolver 文件，但仍在 32 轮达到上限。独立质量运行编译通过，Jupiter 测试首轮受 JDK 11/Byte Buddy 环境异常失败后由项目 `retryTest` 全部重试通过；由于 Team `completed=false`，不计为成功。
 
@@ -191,4 +191,4 @@ R8/R9 均不计入 Team 成功或性能胜出；未完成运行的短耗时不�
 - `D:\mew-hard\jib-paired-r6\agent-summary.json`
 - `D:\mew-hard\jib-team-timeoutfix-r7\agent-summary.json`
 - `eval/run-hard-public-agent-pilot.ps1`
-- `src/main/java/com/mewcode/eval/HeadlessAgentRunner.java`
+- `src/main/java/com/codepilot/eval/HeadlessAgentRunner.java`

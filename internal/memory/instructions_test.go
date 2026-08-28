@@ -16,12 +16,12 @@ func TestLoadInstructionsBasic(t *testing.T) {
 	dir := t.TempDir()
 	mustInitGit(t, dir)
 
-	mustWrite(t, filepath.Join(dir, "MEWCODE.md"), "root mewcode rules")
+	mustWrite(t, filepath.Join(dir, "CODEPILOT.md"), "root codepilot rules")
 	mustWrite(t, filepath.Join(dir, "AGENTS.md"), "root agents rules")
-	mustWrite(t, filepath.Join(dir, ".mewcode", "INSTRUCTIONS.md"), "legacy instructions")
+	mustWrite(t, filepath.Join(dir, ".codepilot", "INSTRUCTIONS.md"), "legacy instructions")
 
 	out := LoadInstructions(dir)
-	for _, want := range []string{"root mewcode rules", "root agents rules", "legacy instructions"} {
+	for _, want := range []string{"root codepilot rules", "root agents rules", "legacy instructions"} {
 		if !strings.Contains(out, want) {
 			t.Errorf("missing %q in output:\n%s", want, out)
 		}
@@ -35,8 +35,8 @@ func TestLoadInstructionsWalksUp(t *testing.T) {
 	if err := os.MkdirAll(sub, 0o755); err != nil {
 		t.Fatal(err)
 	}
-	mustWrite(t, filepath.Join(root, "MEWCODE.md"), "from root")
-	mustWrite(t, filepath.Join(sub, "MEWCODE.md"), "from leaf")
+	mustWrite(t, filepath.Join(root, "CODEPILOT.md"), "from root")
+	mustWrite(t, filepath.Join(sub, "CODEPILOT.md"), "from leaf")
 
 	out := LoadInstructions(sub)
 	rootIdx := strings.Index(out, "from root")
@@ -54,7 +54,7 @@ func TestExpandIncludesResolvesRelative(t *testing.T) {
 	mustInitGit(t, dir)
 
 	mustWrite(t, filepath.Join(dir, "rules", "style.md"), "style rule")
-	mustWrite(t, filepath.Join(dir, "MEWCODE.md"), "header\n@./rules/style.md\nfooter\n")
+	mustWrite(t, filepath.Join(dir, "CODEPILOT.md"), "header\n@./rules/style.md\nfooter\n")
 
 	out := LoadInstructions(dir)
 	if !strings.Contains(out, "style rule") {
@@ -71,7 +71,7 @@ func TestExpandIncludesIgnoresCycles(t *testing.T) {
 
 	mustWrite(t, filepath.Join(dir, "a.md"), "from a\n@./b.md\n")
 	mustWrite(t, filepath.Join(dir, "b.md"), "from b\n@./a.md\n")
-	mustWrite(t, filepath.Join(dir, "MEWCODE.md"), "@./a.md\n")
+	mustWrite(t, filepath.Join(dir, "CODEPILOT.md"), "@./a.md\n")
 
 	out := LoadInstructions(dir)
 	if strings.Count(out, "from a") != 1 || strings.Count(out, "from b") != 1 {
@@ -84,7 +84,7 @@ func TestExpandIncludesSkipsInsideCodeFences(t *testing.T) {
 	mustInitGit(t, dir)
 
 	mustWrite(t, filepath.Join(dir, "skipped.md"), "should not appear")
-	mustWrite(t, filepath.Join(dir, "MEWCODE.md"), "```\n@./skipped.md\n```\n")
+	mustWrite(t, filepath.Join(dir, "CODEPILOT.md"), "```\n@./skipped.md\n```\n")
 
 	out := LoadInstructions(dir)
 	if strings.Contains(out, "should not appear") {

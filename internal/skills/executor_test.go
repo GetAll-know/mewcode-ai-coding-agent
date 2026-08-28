@@ -11,8 +11,8 @@ import (
 	"strings"
 	"testing"
 
-	"mewcode/internal/conversation"
-	"mewcode/internal/tools"
+	"codepilot/internal/conversation"
+	"codepilot/internal/tools"
 )
 
 // stubHost captures every SkillHost call so tests can verify the executor

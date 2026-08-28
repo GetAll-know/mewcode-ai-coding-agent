@@ -10,9 +10,9 @@ import (
 	"strings"
 	"testing"
 
-	"mewcode/internal/conversation"
-	"mewcode/internal/permissions"
-	"mewcode/internal/tools"
+	"codepilot/internal/conversation"
+	"codepilot/internal/permissions"
+	"codepilot/internal/tools"
 )
 
 func TestBuildForkedConversationPreservesThinkingBlocks(t *testing.T) {

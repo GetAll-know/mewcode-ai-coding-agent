@@ -11,7 +11,7 @@ java {
 }
 
 application {
-    mainClass = "com.mewcode.MewCode"
+    mainClass = "com.codepilot.CodePilot"
 }
 
 repositories {
@@ -50,7 +50,7 @@ tasks.withType<JavaCompile> {
 // compiled project outputs under the system temp directory; dependency jars stay unchanged.
 val stagedTestClasspathRoot = File(
     System.getProperty("java.io.tmpdir"),
-    "mewcode-test-classpath-${rootDir.absolutePath.hashCode().toUInt()}"
+    "codepilot-test-classpath-${rootDir.absolutePath.hashCode().toUInt()}"
 )
 val stageMainTestClasspath by tasks.registering(Sync::class) {
     dependsOn(tasks.classes)
@@ -83,41 +83,41 @@ tasks.register<Test>("dynamicPluginBusinessRegression") {
         stagedTestClasspathRoot.resolve("main")
     ) + configurations.testRuntimeClasspath.get()
     filter {
-        includeTestsMatching("com.mewcode.agent.AgentLoopCharacterizationTest")
-        includeTestsMatching("com.mewcode.agent.AgentConvergenceTest")
-        includeTestsMatching("com.mewcode.agent.AgentSessionEventIntegrationTest")
-        includeTestsMatching("com.mewcode.agent.AgentSkillIntegrationTest")
-        includeTestsMatching("com.mewcode.agent.StreamingExecutorReliabilityTest")
-        includeTestsMatching("com.mewcode.llm.ProtocolStreamNormalizationIntegrationTest")
-        includeTestsMatching("com.mewcode.llm.StreamContractValidatorTest")
-        includeTestsMatching("com.mewcode.command.ProfilePluginCommandTest")
-        includeTestsMatching("com.mewcode.evolution.command.EvolutionCommandsTest")
-        includeTestsMatching("com.mewcode.runtime.ProfileRuntimeScopeIntegrationTest")
-        includeTestsMatching("com.mewcode.runtime.plugin.builtin.DynamicPluginPersistenceIsolationIntegrationTest")
-        includeTestsMatching("com.mewcode.runtime.plugin.builtin.HookPluginTest")
-        includeTestsMatching("com.mewcode.runtime.plugin.builtin.MemoryPluginIntegrationTest")
-        includeTestsMatching("com.mewcode.memory.v2.context.MemoryContextServiceTest")
-        includeTestsMatching("com.mewcode.permission.PermissionPolicyIntersectionTest")
-        includeTestsMatching("com.mewcode.session.event.SessionProjectionTest")
-        includeTestsMatching("com.mewcode.session.working.SessionWorkingMemoryProjectionTest")
-        includeTestsMatching("com.mewcode.tool.runtime.ToolRuntimeTest")
-        includeTestsMatching("com.mewcode.tool.ToolRegistryScopeTest")
-        includeTestsMatching("com.mewcode.evolution.EvolutionReviewActivationE2ETest")
-        includeTestsMatching("com.mewcode.evolution.canary.CanaryDecisionEngineTest")
-        includeTestsMatching("com.mewcode.evolution.review.SkillReviewServiceTest")
-        includeTestsMatching("com.mewcode.task.TaskListCoordinationTest")
-        includeTestsMatching("com.mewcode.teams.FileMailBoxTest")
-        includeTestsMatching("com.mewcode.subagent.SubAgentTaskManagerCharacterizationTest")
-        includeTestsMatching("com.mewcode.subagent.AgentToolWorktreeTest")
-        includeTestsMatching("com.mewcode.subagent.ToolFilterScopeTest")
-        includeTestsMatching("com.mewcode.worktree.WorktreeConflictDetectorTest")
-        includeTestsMatching("com.mewcode.tui.TerminalTextTest")
-        includeTestsMatching("com.mewcode.tui.TuiStartupContractTest")
+        includeTestsMatching("com.codepilot.agent.AgentLoopCharacterizationTest")
+        includeTestsMatching("com.codepilot.agent.AgentConvergenceTest")
+        includeTestsMatching("com.codepilot.agent.AgentSessionEventIntegrationTest")
+        includeTestsMatching("com.codepilot.agent.AgentSkillIntegrationTest")
+        includeTestsMatching("com.codepilot.agent.StreamingExecutorReliabilityTest")
+        includeTestsMatching("com.codepilot.llm.ProtocolStreamNormalizationIntegrationTest")
+        includeTestsMatching("com.codepilot.llm.StreamContractValidatorTest")
+        includeTestsMatching("com.codepilot.command.ProfilePluginCommandTest")
+        includeTestsMatching("com.codepilot.evolution.command.EvolutionCommandsTest")
+        includeTestsMatching("com.codepilot.runtime.ProfileRuntimeScopeIntegrationTest")
+        includeTestsMatching("com.codepilot.runtime.plugin.builtin.DynamicPluginPersistenceIsolationIntegrationTest")
+        includeTestsMatching("com.codepilot.runtime.plugin.builtin.HookPluginTest")
+        includeTestsMatching("com.codepilot.runtime.plugin.builtin.MemoryPluginIntegrationTest")
+        includeTestsMatching("com.codepilot.memory.v2.context.MemoryContextServiceTest")
+        includeTestsMatching("com.codepilot.permission.PermissionPolicyIntersectionTest")
+        includeTestsMatching("com.codepilot.session.event.SessionProjectionTest")
+        includeTestsMatching("com.codepilot.session.working.SessionWorkingMemoryProjectionTest")
+        includeTestsMatching("com.codepilot.tool.runtime.ToolRuntimeTest")
+        includeTestsMatching("com.codepilot.tool.ToolRegistryScopeTest")
+        includeTestsMatching("com.codepilot.evolution.EvolutionReviewActivationE2ETest")
+        includeTestsMatching("com.codepilot.evolution.canary.CanaryDecisionEngineTest")
+        includeTestsMatching("com.codepilot.evolution.review.SkillReviewServiceTest")
+        includeTestsMatching("com.codepilot.task.TaskListCoordinationTest")
+        includeTestsMatching("com.codepilot.teams.FileMailBoxTest")
+        includeTestsMatching("com.codepilot.subagent.SubAgentTaskManagerCharacterizationTest")
+        includeTestsMatching("com.codepilot.subagent.AgentToolWorktreeTest")
+        includeTestsMatching("com.codepilot.subagent.ToolFilterScopeTest")
+        includeTestsMatching("com.codepilot.worktree.WorktreeConflictDetectorTest")
+        includeTestsMatching("com.codepilot.tui.TerminalTextTest")
+        includeTestsMatching("com.codepilot.tui.TuiStartupContractTest")
     }
 }
 
 tasks.shadowJar {
-    archiveBaseName = "mewcode"
+    archiveBaseName = "codepilot"
     archiveClassifier = ""
     archiveVersion = ""
     mergeServiceFiles()
@@ -133,7 +133,7 @@ tasks.register<JavaExec>("javaPerformanceBenchmark") {
     description = "Runs the reproducible Java performance benchmark suite"
     dependsOn(tasks.testClasses)
     classpath = sourceSets["test"].runtimeClasspath
-    mainClass.set("com.mewcode.benchmark.JavaPerformanceBenchmark")
+    mainClass.set("com.codepilot.benchmark.JavaPerformanceBenchmark")
     javaLauncher.set(javaToolchains.launcherFor {
         languageVersion = JavaLanguageVersion.of(21)
     })
@@ -153,7 +153,7 @@ tasks.register<JavaExec>("teamCoordinationBenchmark") {
     description = "Runs the multi-agent task coordination and worktree conflict benchmark"
     dependsOn(tasks.testClasses)
     classpath = sourceSets["test"].runtimeClasspath
-    mainClass.set("com.mewcode.benchmark.TeamCoordinationBenchmark")
+    mainClass.set("com.codepilot.benchmark.TeamCoordinationBenchmark")
     javaLauncher.set(javaToolchains.launcherFor {
         languageVersion = JavaLanguageVersion.of(21)
     })
@@ -173,7 +173,7 @@ tasks.register<JavaExec>("harnessPerformanceBenchmark") {
     description = "Measures plugin startup, SessionEvent, projection and ToolRuntime overhead"
     dependsOn(tasks.testClasses)
     classpath = sourceSets["test"].runtimeClasspath
-    mainClass.set("com.mewcode.benchmark.HarnessPerformanceBenchmark")
+    mainClass.set("com.codepilot.benchmark.HarnessPerformanceBenchmark")
     javaLauncher.set(javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) })
     systemProperty(
         "benchmark.report",
@@ -186,7 +186,7 @@ tasks.register<JavaExec>("dynamicPluginRuntimeBenchmark") {
     description = "Measures dynamic capability references, coordination and static-mode sessions"
     dependsOn(tasks.testClasses)
     classpath = sourceSets["test"].runtimeClasspath
-    mainClass.set("com.mewcode.runtime.plugin.DynamicPluginRuntimeBenchmark")
+    mainClass.set("com.codepilot.runtime.plugin.DynamicPluginRuntimeBenchmark")
     javaLauncher.set(javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) })
     jvmArgs("-Xms512m", "-Xmx512m")
     systemProperty(
@@ -204,7 +204,7 @@ tasks.register<JavaExec>("dynamicPluginRuntimeInventory") {
         sourceSets["main"].output,
         configurations["testRuntimeClasspath"]
     )
-    mainClass.set("com.mewcode.runtime.DynamicPluginRuntimeInventory")
+    mainClass.set("com.codepilot.runtime.DynamicPluginRuntimeInventory")
     javaLauncher.set(javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) })
     systemProperty(
         "inventory.report",
@@ -217,7 +217,7 @@ tasks.register<JavaExec>("skillEvolutionBenchmark") {
     description = "Measures Skill Evolution trajectory, redaction, rollback and canary replay metrics"
     dependsOn(tasks.testClasses)
     classpath = sourceSets["test"].runtimeClasspath
-    mainClass.set("com.mewcode.benchmark.SkillEvolutionBenchmark")
+    mainClass.set("com.codepilot.benchmark.SkillEvolutionBenchmark")
     javaLauncher.set(javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) })
     jvmArgs("-Xms512m", "-Xmx1g")
     systemProperty(
@@ -235,7 +235,7 @@ tasks.register<JavaExec>("skillAbEvaluation") {
     description = "Validates and runs the frozen real-task Skill A/B/C evaluation contract"
     dependsOn(tasks.classes)
     classpath = sourceSets["main"].runtimeClasspath
-    mainClass.set("com.mewcode.eval.ab.SkillAbEvaluation")
+    mainClass.set("com.codepilot.eval.ab.SkillAbEvaluation")
     javaLauncher.set(javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) })
     val experimentId = providers.gradleProperty("skillAbExperimentId").orElse("fixture-ab-v1")
     val manifest = providers.gradleProperty("skillAbManifest")
@@ -259,7 +259,7 @@ tasks.register<JavaExec>("memoryV2Evaluation") {
     description = "Runs the reproducible no-memory, legacy and Memory V2 offline evaluation"
     dependsOn(tasks.testClasses)
     classpath = sourceSets["test"].runtimeClasspath
-    mainClass.set("com.mewcode.memory.v2.evaluation.MemoryV2Evaluation")
+    mainClass.set("com.codepilot.memory.v2.evaluation.MemoryV2Evaluation")
     javaLauncher.set(javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) })
     systemProperty(
         "memory.eval.report",
@@ -272,12 +272,12 @@ tasks.register<JavaExec>("memoryV2ModelEvaluation") {
     description = "Runs the opt-in repeated live-model Memory V2 release-gate evaluation"
     dependsOn(tasks.testClasses)
     classpath = sourceSets["test"].runtimeClasspath
-    mainClass.set("com.mewcode.memory.v2.evaluation.MemoryV2ModelEvaluation")
+    mainClass.set("com.codepilot.memory.v2.evaluation.MemoryV2ModelEvaluation")
     javaLauncher.set(javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) })
     systemProperty(
         "memory.model.eval.config",
         providers.gradleProperty("memoryModelEvalConfig")
-            .orElse(layout.projectDirectory.file(".mewcode/config.yaml").asFile.absolutePath).get()
+            .orElse(layout.projectDirectory.file(".codepilot/config.yaml").asFile.absolutePath).get()
     )
     systemProperty(
         "memory.model.eval.repetitions",

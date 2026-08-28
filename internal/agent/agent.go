@@ -14,16 +14,16 @@ import (
 	"strings"
 	"time"
 
-	"mewcode/internal/compact"
-	"mewcode/internal/conversation"
-	"mewcode/internal/filehistory"
-	"mewcode/internal/hooks"
-	"mewcode/internal/llm"
-	"mewcode/internal/permissions"
-	"mewcode/internal/planfile"
-	"mewcode/internal/prompt"
-	"mewcode/internal/toolresult"
-	"mewcode/internal/tools"
+	"codepilot/internal/compact"
+	"codepilot/internal/conversation"
+	"codepilot/internal/filehistory"
+	"codepilot/internal/hooks"
+	"codepilot/internal/llm"
+	"codepilot/internal/permissions"
+	"codepilot/internal/planfile"
+	"codepilot/internal/prompt"
+	"codepilot/internal/toolresult"
+	"codepilot/internal/tools"
 )
 
 const (

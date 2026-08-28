@@ -12,7 +12,7 @@ import (
 	"sort"
 	"strings"
 
-	"mewcode/internal/conversation"
+	"codepilot/internal/conversation"
 )
 
 // Budget thresholds. Values match the ch08 spec; ContentReplacementState
@@ -39,7 +39,7 @@ const (
 	KeepRecentTurns = 10
 
 	// SpillSubdir lives under the agent's workdir.
-	SpillSubdir = ".mewcode/tool_results"
+	SpillSubdir = ".codepilot/tool_results"
 )
 
 const (

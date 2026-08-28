@@ -9,8 +9,8 @@ import (
 	"context"
 	"fmt"
 
-	"mewcode/internal/conversation"
-	"mewcode/internal/tools"
+	"codepilot/internal/conversation"
+	"codepilot/internal/tools"
 )
 
 // SkillHost is the slice of Agent state that the Executor needs to drive

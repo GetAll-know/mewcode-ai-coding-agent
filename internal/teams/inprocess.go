@@ -10,9 +10,9 @@ import (
 	"context"
 	"strings"
 
-	"mewcode/internal/agent"
-	"mewcode/internal/llm"
-	"mewcode/internal/tools"
+	"codepilot/internal/agent"
+	"codepilot/internal/llm"
+	"codepilot/internal/tools"
 )
 
 // StartInProcessMember registers a teammate on the team and launches its long-running main loop in

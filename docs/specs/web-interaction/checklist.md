@@ -1,4 +1,4 @@
-# MewCode Web Interaction 验收清单
+# CodePilot Web Interaction 验收清单
 
 > 本清单用于开发完成后的发布门禁。当前均为待验收状态。
 

@@ -11,8 +11,8 @@ import (
 	"strings"
 	"time"
 
-	"mewcode/internal/agent"
-	"mewcode/internal/conversation"
+	"codepilot/internal/agent"
+	"codepilot/internal/conversation"
 )
 
 // LeadName is the conventional sender/recipient identifier used by the coordinator side. Teammates

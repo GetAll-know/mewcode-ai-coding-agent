@@ -10,7 +10,7 @@ import (
 	"fmt"
 	"strings"
 
-	"mewcode/internal/tools"
+	"codepilot/internal/tools"
 )
 
 // SendMessageTool allows agents to send messages to named teammates.

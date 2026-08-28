@@ -64,7 +64,7 @@ func TestFileCreated(t *testing.T) {
 
 	Append(dir, "test")
 
-	path := filepath.Join(dir, ".mewcode", "prompt_history.jsonl")
+	path := filepath.Join(dir, ".codepilot", "prompt_history.jsonl")
 	if _, err := os.Stat(path); os.IsNotExist(err) {
 		t.Fatal("history file was not created")
 	}

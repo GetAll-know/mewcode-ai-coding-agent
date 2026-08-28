@@ -13,7 +13,7 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"mewcode/internal/hooks"
+	"codepilot/internal/hooks"
 )
 
 var envKeyMap = map[string]string{
@@ -243,9 +243,9 @@ func LoadConfig(path string) (*AppConfig, error) {
 
 	home, _ := os.UserHomeDir()
 	candidates := []string{
-		filepath.Join(home, ".mewcode", "config.yaml"),
-		filepath.Join(wd, ".mewcode", "config.yaml"),
-		filepath.Join(wd, ".mewcode", "config.local.yaml"),
+		filepath.Join(home, ".codepilot", "config.yaml"),
+		filepath.Join(wd, ".codepilot", "config.yaml"),
+		filepath.Join(wd, ".codepilot", "config.local.yaml"),
 	}
 
 	var merged *AppConfig
@@ -265,7 +265,7 @@ func LoadConfig(path string) (*AppConfig, error) {
 	}
 
 	if merged == nil {
-		return nil, &ConfigError{Message: "No config file found. Expected .mewcode/config.yaml in project or ~/.mewcode/config.yaml"}
+		return nil, &ConfigError{Message: "No config file found. Expected .codepilot/config.yaml in project or ~/.codepilot/config.yaml"}
 	}
 
 	if err := validateProviders(merged); err != nil {

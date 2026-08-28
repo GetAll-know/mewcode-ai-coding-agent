@@ -1,4 +1,4 @@
-# MewCode 插件化 Harness 与自演进 Skill 系统验证清单
+# CodePilot 插件化 Harness 与自演进 Skill 系统验证清单
 
 状态：Draft 0.1  
 关联规格：[`spec.md`](./spec.md)  

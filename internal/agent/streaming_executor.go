@@ -9,9 +9,9 @@ import (
 	"context"
 	"sync"
 
-	"mewcode/internal/llm"
-	"mewcode/internal/permissions"
-	"mewcode/internal/tools"
+	"codepilot/internal/llm"
+	"codepilot/internal/permissions"
+	"codepilot/internal/tools"
 )
 
 type StreamingExecutor struct {

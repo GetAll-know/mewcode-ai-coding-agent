@@ -143,7 +143,7 @@ func TestLoaderRecordsFailedFilesAndWarns(t *testing.T) {
 	// user-edited definition broke. Failed files must now show up in
 	// FailedFiles and on ErrorWriter.
 	dir := t.TempDir()
-	agentsDir := filepath.Join(dir, ".mewcode", "agents")
+	agentsDir := filepath.Join(dir, ".codepilot", "agents")
 	os.MkdirAll(agentsDir, 0o755)
 
 	good := `---
@@ -190,7 +190,7 @@ permissionMode: acceptEdits
 background: true
 isolation: worktree
 memory: project
-omitMewcodeMd: true
+omitCodepilotMd: true
 initialPrompt: "kick off with this"
 skills: ["lint", "test"]
 requiredMcpServers: ["github"]
@@ -216,8 +216,8 @@ body`
 	if def.Memory != AgentMemoryScopeProject {
 		t.Errorf("Memory = %q, want %q", def.Memory, AgentMemoryScopeProject)
 	}
-	if !def.OmitMewcodeMd {
-		t.Error("OmitMewcodeMd should be true")
+	if !def.OmitCodepilotMd {
+		t.Error("OmitCodepilotMd should be true")
 	}
 	if def.InitialPrompt != "kick off with this" {
 		t.Errorf("InitialPrompt = %q", def.InitialPrompt)
@@ -272,7 +272,7 @@ func TestHasRequiredMcpServers(t *testing.T) {
 
 func TestLoaderProjectOverridesBuiltin(t *testing.T) {
 	dir := t.TempDir()
-	agentsDir := filepath.Join(dir, ".mewcode", "agents")
+	agentsDir := filepath.Join(dir, ".codepilot", "agents")
 	os.MkdirAll(agentsDir, 0755)
 
 	content := `---

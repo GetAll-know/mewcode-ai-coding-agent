@@ -15,28 +15,28 @@ import (
 const AutoMemEntrypointName = "MEMORY.md"
 
 // GetAutoMemPath returns the auto-memory directory path for the given
-// project root. Shape: <projectRoot>/.mewcode/memory/
+// project root. Shape: <projectRoot>/.codepilot/memory/
 //
 // The trailing separator is preserved so prefix-based path matching (e.g.,
 // sandbox `HasPrefix` checks) work correctly without falsely matching
 // `…/memoryxyz`.
 //
-// MewCode colocates memory with other project-local state under .mewcode/
+// CodePilot colocates memory with other project-local state under .codepilot/
 // so records show up in the IDE and editors can open them directly.
 //
 // Resolution order:
-//  1. MEWCODE_REMOTE_MEMORY_DIR env var — used as-is (escape hatch for
+//  1. CODEPILOT_REMOTE_MEMORY_DIR env var — used as-is (escape hatch for
 //     CI/container scenarios where memory should live elsewhere)
-//  2. <projectRoot>/.mewcode/memory
+//  2. <projectRoot>/.codepilot/memory
 func GetAutoMemPath(projectRoot string) string {
-	if override := os.Getenv("MEWCODE_REMOTE_MEMORY_DIR"); override != "" {
+	if override := os.Getenv("CODEPILOT_REMOTE_MEMORY_DIR"); override != "" {
 		return strings.TrimRight(override, string(filepath.Separator)) + string(filepath.Separator)
 	}
 	abs, err := filepath.Abs(projectRoot)
 	if err != nil {
 		abs = projectRoot
 	}
-	return filepath.Join(abs, ".mewcode", "memory") + string(filepath.Separator)
+	return filepath.Join(abs, ".codepilot", "memory") + string(filepath.Separator)
 }
 
 // GetAutoMemEntrypoint returns the path to the MEMORY.md inside the
@@ -68,7 +68,7 @@ func IsAutoMemPath(absolutePath, projectRoot string) bool {
 }
 
 // GetUserAutoMemPath returns the user-level auto-memory directory:
-// ~/.mewcode/memory/. Used for type=user / type=feedback memories that
+// ~/.codepilot/memory/. Used for type=user / type=feedback memories that
 // follow the human across projects (e.g. coding preferences). Returns ""
 // if the home directory cannot be resolved.
 //
@@ -78,10 +78,10 @@ func GetUserAutoMemPath() string {
 	if err != nil || home == "" {
 		return ""
 	}
-	return filepath.Join(home, ".mewcode", "memory") + string(filepath.Separator)
+	return filepath.Join(home, ".codepilot", "memory") + string(filepath.Separator)
 }
 
-// GetUserAutoMemEntrypoint returns the path to ~/.mewcode/memory/MEMORY.md.
+// GetUserAutoMemEntrypoint returns the path to ~/.codepilot/memory/MEMORY.md.
 func GetUserAutoMemEntrypoint() string {
 	dir := GetUserAutoMemPath()
 	if dir == "" {

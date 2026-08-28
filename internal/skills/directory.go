@@ -13,7 +13,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"mewcode/internal/tools"
+	"codepilot/internal/tools"
 )
 
 // ToolSchema is the function-calling schema declared in a directory-type

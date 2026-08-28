@@ -25,11 +25,11 @@ type InstructionSource struct {
 // LoadInstructions discovers and concatenates project & user instruction files.
 //
 // Discovery order (each later layer is appended later, so model attention prioritises it):
-//  1. User global: ~/.mewcode/MEWCODE.md, ~/.mewcode/AGENTS.md
-//  2. Project: walk from git root down to workDir, picking up MEWCODE.md
+//  1. User global: ~/.codepilot/CODEPILOT.md, ~/.codepilot/AGENTS.md
+//  2. Project: walk from git root down to workDir, picking up CODEPILOT.md
 //     and AGENTS.md in each directory (so the file closest to cwd wins)
-//  3. workDir/.mewcode/INSTRUCTIONS.md (legacy)
-//  4. workDir/MEWCODE.local.md (private local override)
+//  3. workDir/.codepilot/INSTRUCTIONS.md (legacy)
+//  4. workDir/CODEPILOT.local.md (private local override)
 //
 // @-include directives:
 //   - @./relative/path, @~/home/path, or @/absolute/path
@@ -59,15 +59,15 @@ func DiscoverInstructions(workDir string) []InstructionSource {
 	seen := map[string]bool{}
 
 	if home, err := os.UserHomeDir(); err == nil {
-		add(&sources, seen, filepath.Join(home, ".mewcode", "MEWCODE.md"))
-		add(&sources, seen, filepath.Join(home, ".mewcode", "AGENTS.md"))
+		add(&sources, seen, filepath.Join(home, ".codepilot", "CODEPILOT.md"))
+		add(&sources, seen, filepath.Join(home, ".codepilot", "AGENTS.md"))
 	}
 	for _, dir := range projectInstructionDirs(workDir) {
-		add(&sources, seen, filepath.Join(dir, "MEWCODE.md"))
+		add(&sources, seen, filepath.Join(dir, "CODEPILOT.md"))
 		add(&sources, seen, filepath.Join(dir, "AGENTS.md"))
 	}
-	add(&sources, seen, filepath.Join(workDir, ".mewcode", "INSTRUCTIONS.md"))
-	add(&sources, seen, filepath.Join(workDir, "MEWCODE.local.md"))
+	add(&sources, seen, filepath.Join(workDir, ".codepilot", "INSTRUCTIONS.md"))
+	add(&sources, seen, filepath.Join(workDir, "CODEPILOT.local.md"))
 	return sources
 }
 

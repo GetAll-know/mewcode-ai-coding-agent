@@ -393,7 +393,7 @@ header = sec.header
 hp = header.paragraphs[0]
 hp.alignment = WD_ALIGN_PARAGRAPH.LEFT
 hp.paragraph_format.space_after = Pt(0)
-add_run(hp, "MEWCODE · HARNESS / SKILL EVOLUTION", size=8.5, bold=True, color=MUTED)
+add_run(hp, "CODEPILOT · HARNESS / SKILL EVOLUTION", size=8.5, bold=True, color=MUTED)
 footer = sec.footer
 fp = footer.paragraphs[0]
 fp.alignment = WD_ALIGN_PARAGRAPH.RIGHT
@@ -407,7 +407,7 @@ p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
 add_run(p, "源码导向 · 从零到面试", size=11, bold=True, color=BLUE)
 p.paragraph_format.space_after = Pt(18)
 p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-add_run(p, "MewCode 插件化 Harness\n与 Skill 自蒸馏", size=29, bold=True, color=NAVY)
+add_run(p, "CodePilot 插件化 Harness\n与 Skill 自蒸馏", size=29, bold=True, color=NAVY)
 p.paragraph_format.space_after = Pt(10)
 p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
 add_run(p, "原理、源码、使用方式、边界与业务场景面试问答", size=14, color=DARK_BLUE)
@@ -456,7 +456,7 @@ set_heading(doc, "1.2 Harness 是什么", 2)
 add_body(doc, "Harness 不是某一个 Java 类，而是一整套运行约束与编排机制。它决定能力怎样注册、生命周期怎样管理、调用链怎样执行、失败怎样回滚、状态怎样记录。deepseek-harness 的启发可以概括为：把能力做成可插拔模块，让核心循环只依赖稳定接口。")
 add_table(doc, ["概念", "通俗理解", "在本项目中的对应"], [
     ("Harness", "把模型组织成可运行 Agent 的外层系统", "PluginManager、Provider、ToolRuntime、SessionEvent"),
-    ("Plugin", "可安装、可卸载、声明依赖的能力包", "MewCodePlugin + PluginDescriptor + Registration"),
+    ("Plugin", "可安装、可卸载、声明依赖的能力包", "CodePilotPlugin + PluginDescriptor + Registration"),
     ("Provider", "同一种能力的不同实现", "LlmProvider、MemoryProvider、SkillProvider 等"),
     ("Scope", "能力和配置生效的范围", "global / profile / agent"),
     ("Event", "系统发生过什么的事实记录", "SessionEventLog、RuntimeEventBus"),
@@ -500,12 +500,12 @@ for s in [
 set_heading(doc, "2.2 当前真实插件", 2)
 add_table(doc, ["插件/适配器", "作用", "性质"], [
     ("TelemetryPlugin", "订阅运行事件并形成观测数据", "真实插件"),
-    ("SkillInstallationPlugin", "把已激活版本安全物化到 .mewcode/skills", "真实插件"),
+    ("SkillInstallationPlugin", "把已激活版本安全物化到 .codepilot/skills", "真实插件"),
     ("LegacyComponentsPlugin", "把旧 ToolRegistry、PermissionChecker、HookEngine 接入插件服务", "兼容适配器"),
 ], [2300, 4560, 2500])
 
 set_heading(doc, "2.3 为什么不是 100%", 2)
-add_body(doc, "源码中 MewCodeModel.initializeProvider() 仍然直接创建 LegacyMemoryProvider、LlmClient、ToolRegistry、Agent、McpManager 等具体对象，再把部分对象交给 LegacyComponentsPlugin。这说明核心运行链已经具备插件治理能力，但对象装配入口尚未完全反转到 Provider/Plugin。")
+add_body(doc, "源码中 CodePilotModel.initializeProvider() 仍然直接创建 LegacyMemoryProvider、LlmClient、ToolRegistry、Agent、McpManager 等具体对象，再把部分对象交给 LegacyComponentsPlugin。这说明核心运行链已经具备插件治理能力，但对象装配入口尚未完全反转到 Provider/Plugin。")
 add_table(doc, ["层面", "当前状态", "下一步"], [
     ("插件生命周期", "已实现", "保持稳定接口和资源释放契约"),
     ("能力 Provider", "接口和部分实现已存在", "让 TUI 从 ServiceRegistry 解析，不再直接 new"),
@@ -581,7 +581,7 @@ set_heading(doc, "4.5 内容寻址版本：为什么不用覆盖文件", 2)
 add_body(doc, "版本 ID 由内容决定，相同内容天然去重；旧版本目录不可变，main/staging/pinned 只在 manifest 中指向具体版本。这样 diff、审计和回滚都基于明确对象，不会出现“同一个 v1 内容悄悄变化”。")
 
 set_heading(doc, "4.6 安装：为什么用临时目录 + 替换式移动", 2)
-add_body(doc, "直接覆盖 .mewcode/skills/<name> 时，如果进程中断或 Windows 文件占用，容易留下半安装状态。SkillInstallationPlugin 先在临时目录准备完整内容，再替换目标；失败则恢复旧目录。运行期 candidates/evaluations 不复制到可执行 Skill 目录。")
+add_body(doc, "直接覆盖 .codepilot/skills/<name> 时，如果进程中断或 Windows 文件占用，容易留下半安装状态。SkillInstallationPlugin 先在临时目录准备完整内容，再替换目标；失败则恢复旧目录。运行期 candidates/evaluations 不复制到可执行 Skill 目录。")
 
 page_break(doc)
 set_heading(doc, "5. 自动还是手动：当前真实使用方式", 1)
@@ -633,7 +633,7 @@ page_break(doc)
 set_heading(doc, "6. 源码导航与关键不变量", 1)
 source_rows = [
     ("插件入口", "runtime/plugin/PluginManager.java", "发现、依赖排序、挂载、失败回滚、逆序关闭"),
-    ("插件契约", "runtime/plugin/MewCodePlugin.java", "descriptor + mount"),
+    ("插件契约", "runtime/plugin/CodePilotPlugin.java", "descriptor + mount"),
     ("默认开关", "evolution/SkillEvolutionConfig.java", "false / false / false；3、7、10、0.2"),
     ("流水线", "evolution/EvolutionPipeline.java", "脱敏 -> Atom -> 候选路由"),
     ("轨迹门禁", "evolution/trajectory/TrajectorySource.java", "ended、opt-out、lossy"),
@@ -645,9 +645,9 @@ source_rows = [
     ("审核", "evolution/review/SkillReviewService.java", "promote/reject/pin/disable/rollback"),
     ("安装", "evolution/install/SkillInstallationPlugin.java", "原子物化与失败恢复"),
     ("灰度", "evolution/canary/*", "稳定路由、评价、决策"),
-    ("TUI 接线", "tui/MewCodeModel.java", "当前手工装配与审核命令注册"),
+    ("TUI 接线", "tui/CodePilotModel.java", "当前手工装配与审核命令注册"),
 ]
-add_table(doc, ["关注点", "源码位置（相对 src/main/java/com/mewcode）", "职责"], source_rows, [1900, 3860, 3600], font_size=8.4)
+add_table(doc, ["关注点", "源码位置（相对 src/main/java/com/codepilot）", "职责"], source_rows, [1900, 3860, 3600], font_size=8.4)
 
 set_heading(doc, "6.1 面试必须记住的 10 个不变量", 2)
 invariants = [
@@ -705,7 +705,7 @@ scenario_steps = [
     ("5. 聚类", "如果已有 release-notes Skill 就复用；没有则合并到 baby candidate，累计达到门槛。"),
     ("6. 生成", "生成步骤时，每一步引用具体 sourceEventSeqs；工具只允许实际用过且 Profile 允许的 git/read/test。"),
     ("7. 审核", "开发者 diff 新版本，确认没有项目专属秘密和过拟合路径，再 promote 到 staging/main。"),
-    ("8. 物化", "安装插件原子写入 .mewcode/skills/release-notes，失败恢复旧版本。"),
+    ("8. 物化", "安装插件原子写入 .codepilot/skills/release-notes，失败恢复旧版本。"),
     ("9. 评价", "如开启 Canary，用完成率、验证成功、错误/重试等比较 staging 和 main。"),
 ]
 for title, text in scenario_steps:
@@ -735,10 +735,10 @@ add_table(doc, ["指标", "定义", "作用"], [
 page_break(doc)
 set_heading(doc, "9. 面试开场答案", 1)
 set_heading(doc, "9.1 30 秒项目亮点", 2)
-add_callout(doc, "可直接说", "我参考 deepseek-harness 的思路，把 MewCode 重构为插件化 Harness：插件有依赖校验、拓扑挂载、失败回滚和作用域隔离；同时实现了 Skill 自蒸馏后端，把结束会话经过脱敏、原子化、聚类、证据约束生成、不可变版本、人工审核和可选灰度，沉淀成可复用 Skill。当前我会明确说明：插件运行时和演进后端已经实现并有测试，但 TUI 仍有部分手工装配，结束会话自动扫描尚未接入主链。", fill=PALE_GREEN, color="216E39")
+add_callout(doc, "可直接说", "我参考 deepseek-harness 的思路，把 CodePilot 重构为插件化 Harness：插件有依赖校验、拓扑挂载、失败回滚和作用域隔离；同时实现了 Skill 自蒸馏后端，把结束会话经过脱敏、原子化、聚类、证据约束生成、不可变版本、人工审核和可选灰度，沉淀成可复用 Skill。当前我会明确说明：插件运行时和演进后端已经实现并有测试，但 TUI 仍有部分手工装配，结束会话自动扫描尚未接入主链。", fill=PALE_GREEN, color="216E39")
 
 set_heading(doc, "9.2 90 秒技术版", 2)
-add_body(doc, "这个优化解决两个问题。第一，原来 TUI 直接 new 很多组件，扩展能力容易侵入 Agent Loop。我引入 MewCodePlugin、PluginDescriptor、PluginManager、ServiceRegistry 和 Scope，把插件发现、依赖排序、挂载、资源释放、失败回滚统一起来，并通过 RuntimeEventBus 解耦 Telemetry 等横切能力。第二，Agent 做完任务后，经验原本只留在会话里。我实现了 Skill Evolution：只选择已结束且授权的会话，先递归脱敏，再切成带事件范围和结果信号的 Atom；聚类时优先复用已有 Skill，达到门槛后再生成候选版本。生成步骤必须引用源事件，工具权限只能收窄，版本内容寻址且不可变；最后通过人工审核、原子安装和可选 Canary 控制上线风险。当前默认三个自动开关都是 false，所以它是可控演进，不是无人监管地自动改自己。")
+add_body(doc, "这个优化解决两个问题。第一，原来 TUI 直接 new 很多组件，扩展能力容易侵入 Agent Loop。我引入 CodePilotPlugin、PluginDescriptor、PluginManager、ServiceRegistry 和 Scope，把插件发现、依赖排序、挂载、资源释放、失败回滚统一起来，并通过 RuntimeEventBus 解耦 Telemetry 等横切能力。第二，Agent 做完任务后，经验原本只留在会话里。我实现了 Skill Evolution：只选择已结束且授权的会话，先递归脱敏，再切成带事件范围和结果信号的 Atom；聚类时优先复用已有 Skill，达到门槛后再生成候选版本。生成步骤必须引用源事件，工具权限只能收窄，版本内容寻址且不可变；最后通过人工审核、原子安装和可选 Canary 控制上线风险。当前默认三个自动开关都是 false，所以它是可控演进，不是无人监管地自动改自己。")
 
 set_heading(doc, "9.3 回答套路", 2)
 add_table(doc, ["段落", "回答什么", "示例"], [
@@ -769,7 +769,7 @@ questions = [
     ("怎样防止 Skill 扩权？", "allowed_tools 只能取轨迹中实际使用过的工具与当前 Profile 允许工具的交集。即使生成器想加入更强工具，也会被服务端校验拒绝。", "安全"),
     ("为什么生成脚本不自动执行？", "脚本是最高风险产物，可能包含删除、联网或供应链操作。当前只把它作为待审查内容存储，不把“模型生成”直接变成“系统执行”。", "安全"),
     ("内容寻址版本有什么好处？", "版本 ID 由内容决定，相同内容天然去重；旧内容不可变，main/staging/pinned 只是指针。这样 diff、审计和回滚都有确定对象。", "版本"),
-    ("Skill 怎样安装？", "main 激活后，SkillInstallationPlugin 先在临时目录准备文件，再替换到 .mewcode/skills/<name>。如果移动失败就恢复旧目录，避免半安装。", "可靠性"),
+    ("Skill 怎样安装？", "main 激活后，SkillInstallationPlugin 先在临时目录准备文件，再替换到 .codepilot/skills/<name>。如果移动失败就恢复旧目录，避免半安装。", "可靠性"),
     ("Canary 为什么用稳定哈希？", "稳定哈希让同一 session 对同一 staging 版本始终走同一路，避免一次任务中版本来回切换，也让实验样本更可解释。", "灰度"),
     ("Canary 什么时候晋升？", "main 和 staging 都达到最小样本后，staging 的客观信号和总分不能低于 main，并且没有安全阻断。样本不足继续等待，超期保留 main。", "灰度"),
     ("LLM Judge 的作用是什么？", "它只补充评价文本质量，输入先脱敏，而且修正幅度受限。它不能单独触发晋升，最终仍由客观指标、样本门槛和安全规则决定。", "灰度"),
@@ -844,7 +844,7 @@ for s in [
 ]: add_bullet(doc, s)
 
 set_heading(doc, "附录 A：证据与验证范围", 1)
-add_body(doc, "本文基于当前仓库的 Java 源码和项目内文档整理，重点证据包括：docs/architecture/plugin-harness-runtime.md、docs/skill-evolution.md、docs/implementation-status.md、docs/validation-report.md，以及 src/main/java/com/mewcode/runtime/plugin、src/main/java/com/mewcode/evolution 和 MewCodeModel.initializeProvider()。")
+add_body(doc, "本文基于当前仓库的 Java 源码和项目内文档整理，重点证据包括：docs/architecture/plugin-harness-runtime.md、docs/skill-evolution.md、docs/implementation-status.md、docs/validation-report.md，以及 src/main/java/com/codepilot/runtime/plugin、src/main/java/com/codepilot/evolution 和 CodePilotModel.initializeProvider()。")
 add_body(doc, "验证报告记录日期为 2026-08-15。外部 Provider 真实服务可用性、生产流量下的阈值优劣、远程不受信任插件沙箱不属于本地自动化测试已经证明的范围。")
 
 page_break(doc)
@@ -860,9 +860,9 @@ add_numbered_list(doc, [
 # Avoid a lone heading at document end.
 add_body(doc, "建议把答案说成自己的经历：先讲你解决的耦合或重复劳动，再讲机制，最后主动交代尚未接入的自动化边界。这样比堆砌名词更可信。")
 
-doc.core_properties.title = "MewCode 插件化 Harness 与 Skill 自蒸馏：从零到面试实战"
+doc.core_properties.title = "CodePilot 插件化 Harness 与 Skill 自蒸馏：从零到面试实战"
 doc.core_properties.subject = "源码导向知识文档与面试问答"
-doc.core_properties.author = "MewCode Project"
+doc.core_properties.author = "CodePilot Project"
 doc.core_properties.keywords = "Harness, Plugin, Skill Evolution, Self-Distillation, Java, AI Agent"
 doc.save(OUT)
 print(str(OUT))

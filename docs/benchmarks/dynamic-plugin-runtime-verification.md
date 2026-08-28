@@ -45,7 +45,7 @@
 专项测试可复现命令：
 
 ```powershell
-.\gradlew.bat test --tests 'com.mewcode.runtime.plugin.*' --tests 'com.mewcode.runtime.plugin.builtin.*'
+.\gradlew.bat test --tests 'com.codepilot.runtime.plugin.*' --tests 'com.codepilot.runtime.plugin.builtin.*'
 ```
 
 ## 业务行为回归

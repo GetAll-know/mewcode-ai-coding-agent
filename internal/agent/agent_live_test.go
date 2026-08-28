@@ -14,12 +14,12 @@ import (
 	"testing"
 	"time"
 
-	"mewcode/internal/config"
-	"mewcode/internal/conversation"
-	"mewcode/internal/llm"
-	"mewcode/internal/prompt"
-	"mewcode/internal/skills"
-	"mewcode/internal/tools"
+	"codepilot/internal/config"
+	"codepilot/internal/conversation"
+	"codepilot/internal/llm"
+	"codepilot/internal/prompt"
+	"codepilot/internal/skills"
+	"codepilot/internal/tools"
 )
 
 // Live integration tests that hit the real LLM API.
@@ -53,12 +53,12 @@ func loadRealSkills(t *testing.T) (*skills.Catalog, string) {
 	t.Helper()
 	wd, _ := os.Getwd()
 	for wd != "/" {
-		if _, err := os.Stat(filepath.Join(wd, ".mewcode", "skills")); err == nil {
+		if _, err := os.Stat(filepath.Join(wd, ".codepilot", "skills")); err == nil {
 			break
 		}
 		wd = filepath.Dir(wd)
 	}
-	skillsDir := filepath.Join(wd, ".mewcode", "skills")
+	skillsDir := filepath.Join(wd, ".codepilot", "skills")
 	catalog, err := skills.LoadFromDirectory(skillsDir)
 	if err != nil {
 		t.Skipf("Cannot load skills: %v", err)
@@ -266,9 +266,9 @@ func TestLiveSkillCreatorOutputPath(t *testing.T) {
 		t.Skip("skill-creator skill not installed")
 	}
 
-	// Use a temp dir to simulate a project with .mewcode/skills/
+	// Use a temp dir to simulate a project with .codepilot/skills/
 	workDir := t.TempDir()
-	testSkillsDir := filepath.Join(workDir, ".mewcode", "skills")
+	testSkillsDir := filepath.Join(workDir, ".codepilot", "skills")
 	os.MkdirAll(testSkillsDir, 0o755)
 
 	systemPrompt := buildSkillSystemPrompt(testSkillsDir, catalog)
@@ -314,8 +314,8 @@ func TestLiveSkillCreatorOutputPath(t *testing.T) {
 
 		wrongLocation := false
 		for _, f := range allFiles {
-			if strings.Contains(f, "SKILL.md") && !strings.Contains(f, ".mewcode/skills/") {
-				t.Errorf("SKILL.md created at WRONG location: %s (should be under .mewcode/skills/)", f)
+			if strings.Contains(f, "SKILL.md") && !strings.Contains(f, ".codepilot/skills/") {
+				t.Errorf("SKILL.md created at WRONG location: %s (should be under .codepilot/skills/)", f)
 				wrongLocation = true
 			}
 		}
@@ -361,10 +361,10 @@ func TestLiveSimpleChat(t *testing.T) {
 	conv := conversation.NewManager()
 
 	// Simple smoke test: just verify the API works
-	text, _ := liveRound(t, ag, conv, "Reply with exactly: MEWCODE_OK")
+	text, _ := liveRound(t, ag, conv, "Reply with exactly: CODEPILOT_OK")
 
-	if !strings.Contains(text, "MEWCODE_OK") {
-		t.Errorf("expected MEWCODE_OK in response, got: %s", truncate(text, 200))
+	if !strings.Contains(text, "CODEPILOT_OK") {
+		t.Errorf("expected CODEPILOT_OK in response, got: %s", truncate(text, 200))
 	}
 }
 

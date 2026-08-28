@@ -38,7 +38,7 @@ type History struct {
 }
 
 func New(baseDir, sessionID string) *History {
-	dir := filepath.Join(baseDir, ".mewcode", "file-history", sessionID)
+	dir := filepath.Join(baseDir, ".codepilot", "file-history", sessionID)
 	_ = os.MkdirAll(dir, 0o755)
 	return &History{
 		sessionDir:   dir,

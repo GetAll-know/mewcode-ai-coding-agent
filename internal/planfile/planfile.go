@@ -12,7 +12,7 @@ import (
 	"time"
 )
 
-const PlansDir = ".mewcode/plans"
+const PlansDir = ".codepilot/plans"
 
 var currentPlanPath string
 

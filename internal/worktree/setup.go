@@ -29,10 +29,10 @@ func performPostCreationSetup(ctx context.Context, repoRoot, worktreePath string
 	CopyWorktreeIncludeFiles(ctx, repoRoot, worktreePath)
 }
 
-// copySettingsLocal copies .mewcode/settings.local.json from the main repo to the worktree. This
+// copySettingsLocal copies .codepilot/settings.local.json from the main repo to the worktree. This
 // propagates local settings (which may contain secrets).
 func copySettingsLocal(repoRoot, worktreePath string) {
-	relPath := filepath.Join(".mewcode", "settings.local.json")
+	relPath := filepath.Join(".codepilot", "settings.local.json")
 	src := filepath.Join(repoRoot, relPath)
 	dst := filepath.Join(worktreePath, relPath)
 
