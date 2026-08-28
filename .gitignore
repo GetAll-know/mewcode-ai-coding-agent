@@ -1,0 +1,61 @@
+# Secrets and machine-local configuration
+.env
+.env.*
+!.env.example
+api.env
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+credentials.json
+application-local.properties
+application-local.yml
+application-local.yaml
+.mewcode/
+
+# Gradle / Java build output
+.gradle/
+.gradle-user-home/
+build/
+out/
+*.class
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+
+# IDE and operating-system files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+~$*
+*.tmp
+__pycache__/
+*.py[cod]
+
+# Local agent instructions
+CLAUDE.md
+
+# Personal notes and third-party reference documents
+/知识库/
+/docs/interview/
+/docs/specs/memore/
+
+# Evaluation downloads, cloned repositories, caches, and run artifacts.
+# Keep eval/*.ps1, eval/tasks/, and eval/public-benchmarks/ as source assets.
+eval/ab-runs/
+eval/cache/
+eval/long-task-runs/
+eval/p/
+eval/public/
+eval/public-results/
+eval/public-runs/
+eval/runs/
+eval/skill-ab/
+eval/tools/
+eval/v/
+
+# Nested repository metadata must never be vendored.
+**/.git/

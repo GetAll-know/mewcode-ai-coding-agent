@@ -1,0 +1,5 @@
+{
+  "id": "01-slugifier",
+  "title": "Unicode-safe slug normalization",
+  "hidden_test_class": "benchmark.slug.SlugifierHiddenTest"
+}

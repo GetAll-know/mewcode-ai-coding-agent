@@ -1,0 +1,1 @@
+Fix RetryPolicy so delayForAttempt implements exponential backoff starting at attempt 1 and never exceeds maxDelayMillis, including very large attempt numbers where arithmetic would overflow. Reject non-positive base delay, max delay smaller than base delay, and attempts below 1 with IllegalArgumentException. Preserve the public API and run the visible tests.

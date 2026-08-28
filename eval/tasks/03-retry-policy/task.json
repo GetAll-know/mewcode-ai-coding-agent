@@ -1,0 +1,5 @@
+{
+  "id": "03-retry-policy",
+  "title": "Overflow-safe exponential backoff",
+  "hidden_test_class": "benchmark.retry.RetryPolicyHiddenTest"
+}

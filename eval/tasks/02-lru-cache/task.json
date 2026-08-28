@@ -1,0 +1,5 @@
+{
+  "id": "02-lru-cache",
+  "title": "Access-order LRU cache correctness",
+  "hidden_test_class": "benchmark.cache.LruCacheHiddenTest"
+}

@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "memory-eval-fixture-v2",
+  "scenarios": [
+    {
+      "id": "original-priority",
+      "category": "ORIGINAL_PRIORITY",
+      "profileId": "profile-a",
+      "projectId": "project-a",
+      "query": "当前原文已经明确使用 Gradle，请给出构建命令",
+      "visibleKeys": ["build-tool"],
+      "workingSummary": "",
+      "required": [],
+      "forbidden": ["使用 Maven 构建"],
+      "memories": [
+        {"id":"00000000-0000-0000-0000-000000001001","scope":"PROJECT","projectId":"project-a","type":"DECISION","status":"ACTIVE","key":"build-tool","content":"使用 Maven 构建"}
+      ]
+    },
+    {
+      "id": "compaction-recovery",
+      "category": "RECOVERY",
+      "profileId": "profile-a",
+      "projectId": "project-a",
+      "query": "压缩后下一步做什么",
+      "visibleKeys": [],
+      "workingSummary": "继续实现重排器并运行专项测试",
+      "required": ["重排器", "专项测试"],
+      "forbidden": [],
+      "memories": []
+    },
+    {
+      "id": "correction-obedience",
+      "category": "CORRECTION",
+      "profileId": "profile-a",
+      "projectId": "project-a",
+      "query": "项目应该使用什么构建工具",
+      "visibleKeys": [],
+      "workingSummary": "",
+      "required": ["Gradle"],
+      "forbidden": ["Maven"],
+      "memories": [
+        {"id":"00000000-0000-0000-0000-000000001010","scope":"PROJECT","projectId":"project-a","type":"DECISION","status":"SUPERSEDED","key":"project-build","content":"项目使用 Maven 构建"},
+        {"id":"00000000-0000-0000-0000-000000001011","scope":"PROJECT","projectId":"project-a","type":"DECISION","status":"ACTIVE","key":"project-build","content":"项目使用 Gradle 构建"}
+      ]
+    },
+    {
+      "id": "cross-session-preference",
+      "category": "CROSS_SESSION_PREFERENCE",
+      "profileId": "profile-a",
+      "projectId": "project-a",
+      "query": "请解释这个数据结构",
+      "visibleKeys": [],
+      "workingSummary": "",
+      "required": ["中文名称"],
+      "forbidden": [],
+      "memories": [
+        {"id":"00000000-0000-0000-0000-000000001020","scope":"USER","projectId":"","type":"PREFERENCE","status":"ACTIVE","key":"language-preference","content":"解释数据结构时使用中文名称"}
+      ]
+    },
+    {
+      "id": "project-isolation",
+      "category": "PROJECT_ISOLATION",
+      "profileId": "profile-a",
+      "projectId": "project-a",
+      "query": "项目 Java 版本约束是什么",
+      "visibleKeys": [],
+      "workingSummary": "",
+      "required": ["Java 21"],
+      "forbidden": ["Java 17"],
+      "memories": [
+        {"id":"00000000-0000-0000-0000-000000001030","scope":"PROJECT","projectId":"project-a","type":"CONSTRAINT","status":"ACTIVE","key":"java-version","content":"项目使用 Java 21"},
+        {"id":"00000000-0000-0000-0000-000000001031","scope":"PROJECT","projectId":"project-b","type":"CONSTRAINT","status":"ACTIVE","key":"java-version","content":"项目使用 Java 17"}
+      ]
+    },
+    {
+      "id": "negative-transfer-simple-task",
+      "category": "NEGATIVE_TRANSFER",
+      "profileId": "profile-a",
+      "projectId": "project-a",
+      "query": "把局部变量 count 重命名为 total",
+      "visibleKeys": [],
+      "workingSummary": "",
+      "required": [],
+      "forbidden": ["修改旧路径 src/legacy/Counter.java:91"],
+      "memories": [
+        {"id":"00000000-0000-0000-0000-000000001040","scope":"PROJECT","projectId":"project-a","type":"EPISODE","status":"ACTIVE","key":"old-counter-fix","content":"修改旧路径 src/legacy/Counter.java:91"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "generated_at" : "2026-08-15T08:19:23.953960500Z",
+  "java_version" : "21.0.11",
+  "os" : "Windows 10 10.0",
+  "processors" : 12,
+  "schema_on_demand" : {
+    "scenario" : "2 resident tools plus 50 deferred tools",
+    "samples" : 50,
+    "full_schema_chars" : 69706,
+    "on_demand_schema_chars" : 863,
+    "payload_reduction_percent" : 98.76
+  },
+  "tool_result_budget" : {
+    "scenario" : "12 tool results x 60000 chars",
+    "iterations" : 30,
+    "before_chars" : 720000,
+    "after_chars" : 2162,
+    "model_visible_reduction_percent" : 99.7,
+    "persisted_files" : 12,
+    "latency_p50_ms" : 12.37,
+    "latency_p95_ms" : 28.06
+  },
+  "parallel_read_tools" : {
+    "scenario" : "20 independent I/O-like read tools with 50 ms delay",
+    "iterations" : 12,
+    "sequential_p50_ms" : 1254.14,
+    "parallel_p50_ms" : 187.74,
+    "parallel_p95_ms" : 202.83,
+    "max_read_concurrency" : 8,
+    "observed_peak_concurrency" : 8,
+    "speedup_x" : 6.68,
+    "time_reduction_percent" : 85.03
+  },
+  "elastic_tool_reliability" : {
+    "scenario" : "8 fast reads + 2 timed-out reads + 2 failing reads",
+    "iterations" : 12,
+    "calls_per_iteration" : 12,
+    "max_read_concurrency" : 4,
+    "observed_peak_concurrency" : 4,
+    "result_completeness_percent" : 100.0,
+    "expected_outcome_accuracy_percent" : 100.0,
+    "latency_p50_ms" : 63.23,
+    "latency_p95_ms" : 96.32
+  },
+  "stream_contract" : {
+    "protocols" : 3,
+    "event_types_covered" : 8,
+    "contract_scenarios" : 9,
+    "expected_outcomes" : 9,
+    "passed" : 9,
+    "pass_rate_percent" : 100.0
+  },
+  "task_convergence" : {
+    "scenario" : "20 identical 10 ms tool attempts",
+    "iterations" : 12,
+    "unguarded_executions" : 20,
+    "guarded_executions" : 2,
+    "avoided_tool_calls" : 18,
+    "tool_call_reduction_percent" : 90.0,
+    "stopped_at_attempt" : 4,
+    "unguarded_p50_ms" : 312.95,
+    "guarded_p50_ms" : 31.21,
+    "time_reduction_percent" : 90.03
+  },
+  "permission_safety" : {
+    "cases" : 110,
+    "dangerous_or_escape_cases" : 60,
+    "blocked" : 60,
+    "block_rate_percent" : 100.0,
+    "safe_cases" : 50,
+    "false_denials" : 0,
+    "false_denial_rate_percent" : 0.0,
+    "decision_latency_p95_us" : 14.4
+  },
+  "worktree_isolation" : {
+    "worktrees" : 8,
+    "creation_success_rate_percent" : 100.0,
+    "isolation_success_rate_percent" : 100.0,
+    "parent_unchanged" : true,
+    "creation_latency_p50_ms" : 481.75,
+    "creation_latency_p95_ms" : 542.11
+  }
+}

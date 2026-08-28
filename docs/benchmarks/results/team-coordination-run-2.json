@@ -1,0 +1,39 @@
+{
+  "generated_at" : "2026-08-15T08:44:05.449126400Z",
+  "java_version" : "21.0.11",
+  "processors" : 12,
+  "parallel_task_execution" : {
+    "scenario" : "8 independent 50 ms tasks claimed by 8 agents",
+    "iterations" : 12,
+    "serial_p50_ms" : 500.54,
+    "parallel_p50_ms" : 93.55,
+    "speedup_x" : 5.35,
+    "time_reduction_percent" : 81.31,
+    "observed_peak_concurrency" : 8,
+    "completion_rate_percent" : 100.0
+  },
+  "atomic_task_claim" : {
+    "scenario" : "8 agents concurrently claim 64 persisted tasks",
+    "iterations" : 12,
+    "tasks_per_iteration" : 64,
+    "agents" : 8,
+    "exact_once_rate_percent" : 100.0,
+    "duplicate_claims" : 0,
+    "wall_time_p50_ms" : 166.31,
+    "wall_time_p95_ms" : 213.23
+  },
+  "dependency_readiness" : {
+    "scenarios" : 100,
+    "passed" : 100,
+    "accuracy_percent" : 100.0
+  },
+  "worktree_merge_gate" : {
+    "worktrees" : 8,
+    "inspection_complete" : true,
+    "conflict_detected" : true,
+    "conflicting_path" : "shared.txt",
+    "conflicting_participants" : 8,
+    "parent_unchanged" : true,
+    "create_and_inspect_ms" : 8101.77
+  }
+}

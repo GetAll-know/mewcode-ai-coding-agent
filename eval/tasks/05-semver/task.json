@@ -1,0 +1,5 @@
+{
+  "id": "05-semver",
+  "title": "Semantic version precedence",
+  "hidden_test_class": "benchmark.version.VersionComparatorHiddenTest"
+}

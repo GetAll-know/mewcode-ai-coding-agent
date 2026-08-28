@@ -1,0 +1,5 @@
+{
+  "id": "04-csv-parser",
+  "title": "Quoted CSV row parsing",
+  "hidden_test_class": "benchmark.csv.CsvParserHiddenTest"
+}

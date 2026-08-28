@@ -1,0 +1,57 @@
+plugins:
+  discovery: explicit-and-trusted-serviceloader
+  # Dynamic writes are disabled unless explicitly enabled for this Profile.
+  dynamicEnabled: false
+  dynamicQuiesceTimeout: PT5S
+  dynamicMaxReconciliationActions: 1024
+  dynamicRetryMaxRetries: 3
+  dynamicRetryInitialBackoff: PT0.25S
+  dynamicRetryMaxBackoff: PT5S
+  dynamicRetryTotalTimeout: PT30S
+  providerPreferences: {}
+  enabled: []
+  disabled: []
+
+skillEvolution:
+  enabled: false
+  autoGenerate: false
+  autoCanary: false
+  allowLossy: false
+  userOptOut: false
+  projectOptOut: false
+  workerCount: 1
+  maxRetries: 3
+  retryBackoff: PT30S
+  minQualityScore: 7
+  minValidationScore: 10
+  canaryProbability: 0.20
+  canaryMinSamplesPerLane: 10
+  canaryObservationWindow: P7D
+  retentionDays: 30
+  rawTrajectoryRetentionDays: 30
+  sanitizedTrajectoryRetentionDays: 14
+  candidateRetentionDays: 90
+  auditRetentionDays: 365
+  maxTrajectoryEvents: 10000
+
+# Memory V2 remains mounted in read-only mode when enabled is false. To remove
+# all memory services and commands, add "memory" to plugins.disabled instead.
+memory:
+  enabled: true
+  autoCapture: false
+  autoActivateProjectDecisions: false
+  requireConfirmationForUserMemory: true
+  retrievalMode: lexical
+  maxInjectedTokens: 3000
+  maxInjectedItems: 8
+  fixedContextTokens: 800
+  recallDeadline: PT0.5S
+  workerCount: 1
+  maxRetries: 3
+  retryBackoff: PT30S
+  episodeRetentionDays: 30
+  checkpointRetentionDays: 7
+  auditRetentionDays: 365
+  modelRerankEnabled: false
+  encryptedSensitiveMemoryEnabled: false
+  worktreeMemoryIsolation: false

@@ -1,0 +1,1 @@
+Repair the generic LruCache. Capacity must be positive. Reading an entry must refresh its recency, updating an existing key must not evict another entry, and inserting beyond capacity must remove the least recently used key. Preserve the public methods and run the visible tests.

@@ -1,0 +1,1 @@
+Replace the naive CsvParser implementation with a correct parser for one CSV row. Support commas inside quoted fields, escaped quotes written as two double quotes, empty and trailing fields, and both quoted and unquoted values. Reject an unclosed quoted field with IllegalArgumentException. Preserve parseLine(String) and run the visible tests.

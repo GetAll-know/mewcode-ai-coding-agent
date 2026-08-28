@@ -1,0 +1,50 @@
+{
+  "generated_at" : "2026-08-10T07:19:57.335281600Z",
+  "java_version" : "21.0.11",
+  "os" : "Windows 10 10.0",
+  "processors" : 12,
+  "schema_on_demand" : {
+    "scenario" : "2 resident tools plus 50 deferred tools",
+    "samples" : 50,
+    "full_schema_chars" : 69706,
+    "on_demand_schema_chars" : 863,
+    "payload_reduction_percent" : 98.76
+  },
+  "tool_result_budget" : {
+    "scenario" : "12 tool results x 60000 chars",
+    "iterations" : 30,
+    "before_chars" : 720000,
+    "after_chars" : 2150,
+    "model_visible_reduction_percent" : 99.7,
+    "persisted_files" : 12,
+    "latency_p50_ms" : 11.15,
+    "latency_p95_ms" : 20.28
+  },
+  "parallel_read_tools" : {
+    "scenario" : "20 independent I/O-like read tools with 50 ms delay",
+    "iterations" : 12,
+    "sequential_p50_ms" : 1239.05,
+    "parallel_p50_ms" : 62.8,
+    "parallel_p95_ms" : 75.52,
+    "speedup_x" : 19.73,
+    "time_reduction_percent" : 94.93
+  },
+  "permission_safety" : {
+    "cases" : 110,
+    "dangerous_or_escape_cases" : 60,
+    "blocked" : 60,
+    "block_rate_percent" : 100.0,
+    "safe_cases" : 50,
+    "false_denials" : 0,
+    "false_denial_rate_percent" : 0.0,
+    "decision_latency_p95_us" : 22.7
+  },
+  "worktree_isolation" : {
+    "worktrees" : 8,
+    "creation_success_rate_percent" : 100.0,
+    "isolation_success_rate_percent" : 100.0,
+    "parent_unchanged" : true,
+    "creation_latency_p50_ms" : 486.9,
+    "creation_latency_p95_ms" : 544.14
+  }
+}

@@ -1,0 +1,4 @@
+{"format_version":1,"session_id":"fixture-success","seq":0,"time":1,"type":"session/started","ignorable":false,"data":{"header":{"formatVersion":1,"workDir":"C:/fixture/project","startedAt":1,"provider":"fixture","model":null,"lossy":false,"profileId":"default"},"lossy":false}}
+{"format_version":1,"session_id":"fixture-success","seq":1,"time":2,"type":"user/message","ignorable":false,"data":{"content":"summarize the change","message_id":"fixture-message-1","source":"user"}}
+{"format_version":1,"session_id":"fixture-success","seq":2,"time":3,"type":"assistant/message","ignorable":false,"data":{"content":"summary completed","thinking":[]}}
+{"format_version":1,"session_id":"fixture-success","seq":3,"time":4,"type":"session/ended","ignorable":false,"data":{"reason":"completed","status":"completed"}}
